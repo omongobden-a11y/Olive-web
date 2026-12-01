@@ -201,6 +201,12 @@ function initDatabase() {
   } catch (e) {
     // Column already exists
   }
+  try {
+    db.exec("UPDATE staff_members SET name = REPLACE(name, 'Raimond Onanga', 'Onyanga Raymon') WHERE name LIKE '%Onanga%';");
+    db.exec("UPDATE users SET full_name = REPLACE(full_name, 'Raimond Onanga', 'Onyanga Raymon') WHERE full_name LIKE '%Onanga%';");
+  } catch (e) {
+    // Ignore migration errors
+  }
 
   // Pre-seed and synchronize all school login accounts across all roles:
   // (Leadership, Admissions, Accounts, Academics, Welfare, Support, Parents, Students)
@@ -289,10 +295,10 @@ function initDatabase() {
       mfa: 0
     },
     {
-      email: 'dos.onanga@oliveatapara.ac.ug',
+      email: 'dos.onyanga@oliveatapara.ac.ug',
       phone: '0782223344',
-      pass: 'DosOnanga2027!',
-      name: 'Mr. Raimond Onanga (Director of Studies - DOS)',
+      pass: 'DosOnyanga2027!',
+      name: 'Mr. Onyanga Raymon (Director of Studies - DOS)',
       role: 'Teacher',
       mfa: 0
     },
@@ -458,7 +464,7 @@ function initDatabase() {
     insertSetting.run('alert_banner', JSON.stringify({
       enabled: true,
       type: 'announcement',
-      message: '📢 Online Applications for First Term 2027 are NOW OPEN! Official Admission starts on 11th January 2027 (Closing 14th February 2027). Call 0774496507 / 0782053937 or apply online today.'
+      message: '📢 Online Applications for First Term 2027 are NOW OPEN! Physical admission of students starts on 11th January 2027 (Closing 14th February 2027). Call 0774496507 / 0782053937 or apply online today.'
     }), now);
 
     insertSetting.run('school_info', JSON.stringify({
@@ -484,7 +490,7 @@ function initDatabase() {
   if (checkNotices.count === 0) {
     const insertNotice = db.prepare('INSERT INTO notices (id, text, is_active, priority, created_at) VALUES (?, ?, ?, ?, ?);');
     const now = new Date().toISOString();
-    insertNotice.run(crypto.randomUUID(), 'Online applications NOW OPEN · Admission for Term I 2027 starts on 11th January 2027', 1, 1, now);
+    insertNotice.run(crypto.randomUUID(), 'Online applications NOW OPEN · Physical admission of students starts on 11th January 2027', 1, 1, now);
     insertNotice.run(crypto.randomUUID(), 'Motto: Toil to Gain', 1, 2, now);
     insertNotice.run(crypto.randomUUID(), 'Quality Education from Nursery (K-1 to K-3) to Primary Seven (P.1 to P.7)', 1, 3, now);
     insertNotice.run(crypto.randomUUID(), 'Inquiries & Admissions Hotline: 0774496507 / 0782053937', 1, 4, now);
@@ -561,7 +567,7 @@ function initDatabase() {
       { name: 'Madam Eveline', role: 'Managing Director & Bursar', initials: 'MD', cat: 'leadership', img: 'madam-eveline', ord: 2, contact: '0773782383' },
       { name: 'Mr. Denish Odyek', role: 'Head Teacher', initials: 'HT', cat: 'leadership', img: 'mr-denish-odyek', ord: 3, contact: '0774496507' },
       { name: 'Madam Gloria', role: 'Deputy Head Teacher', initials: 'DH', cat: 'leadership', img: '', ord: 4, contact: '' },
-      { name: 'Mr. Daniel Okullu & Mr. Raimond Onanga', role: 'Directors of Studies (DOS)', initials: 'DOS', cat: 'administration', img: '', ord: 5, contact: '' },
+      { name: 'Mr. Daniel Okullu & Mr. Onyanga Raymon', role: 'Directors of Studies (DOS)', initials: 'DOS', cat: 'administration', img: '', ord: 5, contact: '' },
       { name: 'Madam Sarah', role: 'Headmistress, Nursery Section & Senior Woman Teacher', initials: 'NT', cat: 'leadership', img: 'madam-sarah', ord: 6, contact: '' },
       { name: 'Mr. Daniel Okullu', role: 'Senior Man Teacher', initials: 'SMT', cat: 'teaching', img: '', ord: 7, contact: '' },
       { name: 'Madam Awor Catherine', role: 'Matron (Boys Wing)', initials: 'MB', cat: 'welfare', img: '', ord: 8, contact: '' },
