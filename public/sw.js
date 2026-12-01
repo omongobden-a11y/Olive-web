@@ -3,7 +3,7 @@
 // Enables offline reading and lightning-fast low-bandwidth caching
 // ==========================================================================
 
-const CACHE_NAME = 'olive-atapara-v10';
+const CACHE_NAME = 'olive-atapara-v11';
 const CORE_ASSETS = [
   '/',
   '/index.html',

@@ -1,7 +1,7 @@
 [
   {
     "id": "photo_01",
-    "category": "graduation",
+    "category": "graduates",
     "categoryLabel": "Top Class Graduation Ceremony \u00b7 27th Nov 2026",
     "thumb": "/images/gallery/thumb/photo_01.webp",
     "thumbJpg": "/images/gallery/thumb/photo_01.jpg",
@@ -11,7 +11,7 @@
   },
   {
     "id": "photo_02",
-    "category": "graduation",
+    "category": "graduates",
     "categoryLabel": "Top Class Graduation Certificate Presentation \u00b7 27th Nov 2026",
     "thumb": "/images/gallery/thumb/photo_02.webp",
     "thumbJpg": "/images/gallery/thumb/photo_02.jpg",
@@ -21,7 +21,7 @@
   },
   {
     "id": "photo_03",
-    "category": "graduation",
+    "category": "graduates",
     "categoryLabel": "Top Class Graduates Parade \u00b7 27th Nov 2026",
     "thumb": "/images/gallery/thumb/photo_03.webp",
     "thumbJpg": "/images/gallery/thumb/photo_03.jpg",
@@ -31,7 +31,7 @@
   },
   {
     "id": "photo_04",
-    "category": "graduation",
+    "category": "staff",
     "categoryLabel": "Teaching Staff at Top Class Graduation \u00b7 27th Nov 2026",
     "thumb": "/images/gallery/thumb/photo_04.webp",
     "thumbJpg": "/images/gallery/thumb/photo_04.jpg",
@@ -41,12 +41,122 @@
   },
   {
     "id": "photo_05",
-    "category": "graduation",
+    "category": "pupils",
     "categoryLabel": "Pupils Attending Graduation Ceremony \u00b7 27th Nov 2026",
     "thumb": "/images/gallery/thumb/photo_05.webp",
     "thumbJpg": "/images/gallery/thumb/photo_05.jpg",
     "large": "/images/gallery/large/photo_05.webp",
     "largeJpg": "/images/gallery/large/photo_05.jpg",
     "originalFile": "media_1796142575288_b6742b70.jpg"
+  },
+  {
+    "id": "photo_06",
+    "category": "graduates",
+    "categoryLabel": "Top Class Graduates Group Celebration \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_06.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_06.jpg",
+    "large": "/images/gallery/large/photo_06.webp",
+    "largeJpg": "/images/gallery/large/photo_06.jpg",
+    "originalFile": "20261127_152406.jpg"
+  },
+  {
+    "id": "photo_07",
+    "category": "graduates",
+    "categoryLabel": "Top Class Graduates March with Bouquets \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_07.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_07.jpg",
+    "large": "/images/gallery/large/photo_07.webp",
+    "largeJpg": "/images/gallery/large/photo_07.jpg",
+    "originalFile": "20261127_143916.jpg"
+  },
+  {
+    "id": "photo_08",
+    "category": "graduates",
+    "categoryLabel": "Graduation Certificate Presentation \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_08.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_08.jpg",
+    "large": "/images/gallery/large/photo_08.webp",
+    "largeJpg": "/images/gallery/large/photo_08.jpg",
+    "originalFile": "20261127_151450.jpg"
+  },
+  {
+    "id": "photo_09",
+    "category": "graduates",
+    "categoryLabel": "Proud Parents & Graduate Receiving Certificate \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_09.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_09.jpg",
+    "large": "/images/gallery/large/photo_09.webp",
+    "largeJpg": "/images/gallery/large/photo_09.jpg",
+    "originalFile": "20261127_151707.jpg"
+  },
+  {
+    "id": "photo_10",
+    "category": "ceremony",
+    "categoryLabel": "Clergy Blessing & Dedication Prayer \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_10.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_10.jpg",
+    "large": "/images/gallery/large/photo_10.webp",
+    "largeJpg": "/images/gallery/large/photo_10.jpg",
+    "originalFile": "20261127_150551.jpg"
+  },
+  {
+    "id": "photo_11",
+    "category": "pupils",
+    "categoryLabel": "Pupils Cultural Dance & Performances \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_11.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_11.jpg",
+    "large": "/images/gallery/large/photo_11.webp",
+    "largeJpg": "/images/gallery/large/photo_11.jpg",
+    "originalFile": "20261127_121750.jpg"
+  },
+  {
+    "id": "photo_12",
+    "category": "pupils",
+    "categoryLabel": "Pupils Seated Under the Campus Shade Tree \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_12.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_12.jpg",
+    "large": "/images/gallery/large/photo_12.webp",
+    "largeJpg": "/images/gallery/large/photo_12.jpg",
+    "originalFile": "20261127_121909.jpg"
+  },
+  {
+    "id": "photo_13",
+    "category": "ceremony",
+    "categoryLabel": "Parents & Community Celebrating Together \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_13.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_13.jpg",
+    "large": "/images/gallery/large/photo_13.webp",
+    "largeJpg": "/images/gallery/large/photo_13.jpg",
+    "originalFile": "20261127_144006.jpg"
+  },
+  {
+    "id": "photo_14",
+    "category": "pupils",
+    "categoryLabel": "Primary Pupils on Parade in School Uniform \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_14.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_14.jpg",
+    "large": "/images/gallery/large/photo_14.webp",
+    "largeJpg": "/images/gallery/large/photo_14.jpg",
+    "originalFile": "20261127_162247.jpg"
+  },
+  {
+    "id": "photo_15",
+    "category": "staff",
+    "categoryLabel": "Principal Director Honoring Teaching Staff \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_15.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_15.jpg",
+    "large": "/images/gallery/large/photo_15.webp",
+    "largeJpg": "/images/gallery/large/photo_15.jpg",
+    "originalFile": "20261127_164357.jpg"
+  },
+  {
+    "id": "photo_16",
+    "category": "staff",
+    "categoryLabel": "Principal Director Appreciating Support Staff \u00b7 27th Nov 2026",
+    "thumb": "/images/gallery/thumb/photo_16.webp",
+    "thumbJpg": "/images/gallery/thumb/photo_16.jpg",
+    "large": "/images/gallery/large/photo_16.webp",
+    "largeJpg": "/images/gallery/large/photo_16.jpg",
+    "originalFile": "20261127_164530.jpg"
   }
 ]
