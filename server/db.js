@@ -458,7 +458,7 @@ function initDatabase() {
     insertSetting.run('alert_banner', JSON.stringify({
       enabled: true,
       type: 'announcement',
-      message: 'New Admissions for Academic Year 2027 are officially open for Nursery (K-1 to K-3) and Primary (P.1 to P.7). Call 0774496507 or apply online today.'
+      message: '📢 Online Applications for First Term 2027 are NOW OPEN! Official Admission starts on 11th January 2027 (Closing 14th February 2027). Call 0774496507 / 0782053937 or apply online today.'
     }), now);
 
     insertSetting.run('school_info', JSON.stringify({
@@ -484,7 +484,7 @@ function initDatabase() {
   if (checkNotices.count === 0) {
     const insertNotice = db.prepare('INSERT INTO notices (id, text, is_active, priority, created_at) VALUES (?, ?, ?, ?, ?);');
     const now = new Date().toISOString();
-    insertNotice.run(crypto.randomUUID(), 'New admissions open for Academic Year 2027', 1, 1, now);
+    insertNotice.run(crypto.randomUUID(), 'Online applications NOW OPEN · Admission for Term I 2027 starts on 11th January 2027', 1, 1, now);
     insertNotice.run(crypto.randomUUID(), 'Motto: Toil to Gain', 1, 2, now);
     insertNotice.run(crypto.randomUUID(), 'Quality Education from Nursery (K-1 to K-3) to Primary Seven (P.1 to P.7)', 1, 3, now);
     insertNotice.run(crypto.randomUUID(), 'Inquiries & Admissions Hotline: 0774496507 / 0782053937', 1, 4, now);

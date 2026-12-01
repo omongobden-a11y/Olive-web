@@ -6,16 +6,48 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileMenu();
   initAboutTabs();
+  initNewsEventsTabs();
   initHeroSlider();
   initContent();
   initGallery();
   initCalendarFilter();
   initModals();
+  initWelcomeFlyerModal();
   initUserAuthModal();
   initContactForm();
   initPWA();
   if (window.initFeeCalculator) {
     window.initFeeCalculator();
+  }
+
+  // Refresh page button
+  const refreshBtn = document.getElementById('btn-refresh');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => {
+      refreshBtn.classList.remove('spinning');
+      void refreshBtn.offsetWidth;
+      refreshBtn.classList.add('spinning');
+      setTimeout(() => {
+        window.location.reload();
+      }, 350);
+    });
+  }
+
+  // Emergency banner dismiss
+  const alertBanner = document.getElementById('alert-banner');
+  const alertCloseBtn = document.getElementById('alert-banner-close');
+  if (alertBanner) {
+    alertBanner.addEventListener('click', () => {
+      alertBanner.style.display = 'none';
+      alertBanner.hidden = true;
+    });
+  }
+  if (alertCloseBtn && alertBanner) {
+    alertCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      alertBanner.style.display = 'none';
+      alertBanner.hidden = true;
+    });
   }
 });
 
@@ -274,6 +306,102 @@ function initAboutTabs() {
   }
 }
 
+// Kampala Parents-Style News & Events Tabs Controller
+function initNewsEventsTabs() {
+  const buttons = document.querySelectorAll('[data-ne-target]');
+  const panels = document.querySelectorAll('.ne-tab-panel');
+  if (!buttons.length) return;
+
+  function activateNewsEventsTab(panelId) {
+    buttons.forEach(btn => {
+      const isActive = btn.dataset.neTarget === panelId;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive);
+    });
+    panels.forEach(panel => {
+      panel.classList.toggle('active', panel.id === panelId);
+    });
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateNewsEventsTab(btn.dataset.neTarget);
+    });
+  });
+
+  function handleNewsEventsHash() {
+    const hash = window.location.hash;
+    if (hash === '#calendar') {
+      activateNewsEventsTab('panel-upcoming-events');
+      const sec = document.getElementById('news-events');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    } else if (hash === '#news' || hash === '#news-events') {
+      activateNewsEventsTab('panel-current-news');
+    }
+  }
+
+  document.querySelectorAll('a[href="#calendar"], a[href="#news"], a[href="#news-events"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href');
+      if (href === '#calendar') {
+        activateNewsEventsTab('panel-upcoming-events');
+      } else {
+        activateNewsEventsTab('panel-current-news');
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', handleNewsEventsHash);
+  if (window.location.hash === '#calendar') {
+    handleNewsEventsHash();
+  }
+}
+
+// Welcome & 2027 Admissions Flyer Modal (once per session)
+function initWelcomeFlyerModal() {
+  const flyerModal = document.getElementById('welcome-flyer-modal');
+  const closeBtn = document.getElementById('welcome-flyer-close');
+  const applyBtn = document.getElementById('flyer-apply-btn');
+  if (!flyerModal) return;
+
+  function closeFlyer() {
+    flyerModal.classList.remove('active');
+    document.body.style.overflow = '';
+    try { sessionStorage.setItem('olive_flyer_seen', '1'); } catch (e) {}
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeFlyer);
+  }
+  flyerModal.addEventListener('click', (e) => {
+    if (e.target === flyerModal) closeFlyer();
+  });
+  if (applyBtn) {
+    applyBtn.addEventListener('click', () => {
+      flyerModal.classList.remove('active');
+      try { sessionStorage.setItem('olive_flyer_seen', '1'); } catch (e) {}
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && flyerModal.classList.contains('active')) {
+      closeFlyer();
+    }
+  });
+
+  let alreadySeen = false;
+  try { alreadySeen = sessionStorage.getItem('olive_flyer_seen') === '1'; } catch (e) {}
+  if (!alreadySeen) {
+    setTimeout(() => {
+      const anyModalActive = document.querySelector('.app-modal.active');
+      if (!anyModalActive) {
+        flyerModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }, 650);
+  }
+}
+
 // Load dynamic content from Backend API
 async function initContent() {
   try {
@@ -529,7 +657,7 @@ function initModals() {
   });
 
   // Admission application modal with date lock
-  // Applications begin 4th January 2027 and end 14th February 2027
+  // Online applications open now; official admission starts 11th January 2027 and ends 14th February 2027
   const openAppBtns = document.querySelectorAll('[data-open-admission]');
   openAppBtns.forEach(b => b.addEventListener('click', handleAdmissionClick));
   const closeAppBtn = document.getElementById('admission-modal-close');
@@ -563,16 +691,10 @@ function initModals() {
 
 function handleAdmissionClick(e) {
   if (e) e.preventDefault();
-  const now = new Date();
-  const startDate = new Date('2027-01-04T00:00:00');
-  const endDate = new Date('2027-02-14T23:59:59');
-
-  // Application only active starting 4th Jan 2027 to 14th Feb 2027
-  if (now < startDate || now > endDate) {
-    openAdmissionDateNoticeModal();
-  } else {
-    openApplicationModal();
-  }
+  // Online applications are open now; official admission starts 11th January 2027
+  const flyerModal = document.getElementById('welcome-flyer-modal');
+  if (flyerModal) flyerModal.classList.remove('active');
+  openApplicationModal();
 }
 
 function openAdmissionDateNoticeModal() {
@@ -615,7 +737,7 @@ async function handleApplicationSubmit(e) {
 
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting Application�';
+    submitBtn.textContent = 'Submitting Application...';
   }
 
   try {
@@ -651,7 +773,7 @@ async function handleApplicationSubmit(e) {
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Application';
+      submitBtn.textContent = 'Submit Official Application ➔';
     }
   }
 }
