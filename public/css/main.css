@@ -2581,3 +2581,182 @@ footer.site-footer {
     justify-content: space-between;
   }
 }
+
+/* ==========================================================================
+   4-Column Kampala Parents Tabs, Academics Panels, Hiding Fees Tab & Nav Submenus
+   ========================================================================== */
+.kp-tabs-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.kp-tab-burgundy {
+  background: #5a121b;
+}
+
+.acad-tab-panel {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.acad-tab-panel.active {
+  display: block;
+}
+
+.kp-hiding-tab-btn.is-open {
+  box-shadow: inset 0 -4px 0 var(--gold);
+  filter: brightness(1.08);
+}
+
+.fees-hiding-panel {
+  border-top: 3px solid var(--gold);
+  border-bottom: 2px solid var(--border-color);
+  margin-top: 24px;
+  animation: fadeIn 0.3s ease;
+}
+.fees-hiding-bar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 0;
+}
+.fees-hiding-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+/* Body Certificate Photos (Clean, Sharp, Zero Captions) */
+.body-spotlight-photo-wrap {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+}
+.body-spotlight-photo-wrap picture {
+  width: 100%;
+  max-width: 720px;
+  display: block;
+}
+.body-cert-photo {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.body-cert-landscape {
+  max-height: 460px;
+}
+
+/* Desktop Navigation Group Dropdowns (About Us & Academics) */
+.nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-group-header {
+  display: inline-flex;
+  align-items: center;
+}
+.nav-submenu-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 4px;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+.nav-submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--crimson);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  z-index: 200;
+  flex-direction: column;
+  gap: 4px;
+}
+@media (min-width: 1181px) {
+  .nav-group:hover .nav-submenu,
+  .nav-group:focus-within .nav-submenu {
+    display: flex;
+  }
+  .nav-submenu .nav-sublink {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Mobile Drawer Submenu Accordions */
+@media (max-width: 1180px) {
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .nav-group-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+  }
+  .nav-link-parent {
+    flex: 1;
+  }
+  .nav-submenu-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .nav-group.open .nav-submenu-toggle {
+    transform: rotate(180deg);
+    background: var(--crimson);
+    color: #fff;
+    border-color: var(--crimson);
+  }
+  .nav-submenu {
+    position: static;
+    display: none;
+    box-shadow: none;
+    border: none;
+    border-left: 3px solid var(--gold);
+    border-radius: 0;
+    background: var(--bg-subtle);
+    margin: 2px 0 6px 14px;
+    padding: 6px 8px;
+    min-width: 0;
+  }
+  .nav-group.open .nav-submenu {
+    display: flex;
+  }
+  .nav-submenu .nav-sublink {
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .body-cert-landscape {
+    max-height: 360px;
+  }
+}

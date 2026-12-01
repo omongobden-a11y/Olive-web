@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileMenu();
   initAboutTabs();
+  initAcademicsTabs();
   initNewsEventsTabs();
   initHeroSlider();
   initContent();
@@ -140,15 +141,22 @@ function initMobileMenu() {
     }
   });
 
+  // Accordion submenu toggles in mobile drawer
+  nav.querySelectorAll('.nav-submenu-toggle').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const group = btn.closest('.nav-group');
+      if (!group) return;
+      const isOpen = group.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
   // Handle mobile drawer links
   nav.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-      const href = link.getAttribute('href');
       closeMenu();
-      if (href === '#anthem') {
-        const anthemTabBtn = document.getElementById('tab-btn-anthem');
-        if (anthemTabBtn) anthemTabBtn.click();
-      }
     });
   });
 
@@ -284,7 +292,7 @@ function initAboutTabs() {
     });
   }
 
-  // Handle URL hash routing (e.g. #anthem or #values)
+  // Handle URL hash routing (e.g. #anthem, #values, #contact)
   function handleHash() {
     const hash = window.location.hash;
     if (hash === '#anthem') {
@@ -295,14 +303,109 @@ function initAboutTabs() {
       activateTab('about-values');
       const target = document.getElementById('about');
       if (target) target.scrollIntoView({ behavior: 'smooth' });
+    } else if (hash === '#contact') {
+      activateTab('about-contact');
+      const target = document.getElementById('about');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
     } else if (hash === '#about') {
       activateTab('about-story');
     }
   }
 
+  document.querySelectorAll('a[href="#anthem"], a[href="#values"], a[href="#contact"], a[href="#about"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href');
+      if (href === '#anthem') activateTab('about-anthem');
+      else if (href === '#values') activateTab('about-values');
+      else if (href === '#contact') activateTab('about-contact');
+      else if (href === '#about') activateTab('about-story');
+    });
+  });
+
   window.addEventListener('hashchange', handleHash);
-  if (window.location.hash === '#anthem' || window.location.hash === '#values') {
+  if (['#anthem', '#values', '#contact'].includes(window.location.hash)) {
     handleHash();
+  }
+}
+
+// Academics Tabs & Hiding Fees/Requirements Tab Controller
+function initAcademicsTabs() {
+  const buttons = document.querySelectorAll('[data-acad-target]');
+  const panels = document.querySelectorAll('.acad-tab-panel');
+  const feesToggleBtn = document.getElementById('tab-btn-fees-toggle');
+  const feesPanel = document.getElementById('pay-fees');
+  const hideFeesBtn = document.getElementById('btn-hide-fees');
+
+  function activateAcadTab(panelId) {
+    buttons.forEach(btn => {
+      const isActive = btn.dataset.acadTarget === panelId;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive);
+    });
+    panels.forEach(panel => {
+      panel.classList.toggle('active', panel.id === panelId);
+    });
+  }
+
+  function setFeesVisible(show) {
+    if (!feesPanel || !feesToggleBtn) return;
+    feesPanel.hidden = !show;
+    feesToggleBtn.setAttribute('aria-expanded', String(show));
+    feesToggleBtn.classList.toggle('is-open', show);
+    const chevron = feesToggleBtn.querySelector('.hiding-tab-chevron');
+    if (chevron) chevron.textContent = show ? '▲' : '▾';
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateAcadTab(btn.dataset.acadTarget);
+    });
+  });
+
+  if (feesToggleBtn && feesPanel) {
+    feesToggleBtn.addEventListener('click', () => {
+      const willShow = feesPanel.hidden;
+      setFeesVisible(willShow);
+      if (willShow) {
+        feesPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  if (hideFeesBtn && feesPanel) {
+    hideFeesBtn.addEventListener('click', () => {
+      setFeesVisible(false);
+      const acadSec = document.getElementById('academics');
+      if (acadSec) acadSec.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  function handleAcadHash() {
+    const hash = window.location.hash;
+    if (hash === '#admissions') {
+      activateAcadTab('acad-admissions');
+      const acadSec = document.getElementById('academics');
+      if (acadSec) acadSec.scrollIntoView({ behavior: 'smooth' });
+    } else if (hash === '#pay-fees' || hash === '#fees' || hash === '#payments') {
+      setFeesVisible(true);
+      if (feesPanel) feesPanel.scrollIntoView({ behavior: 'smooth' });
+    } else if (hash === '#academics') {
+      activateAcadTab('acad-curriculum');
+    }
+  }
+
+  document.querySelectorAll('a[href="#admissions"], a[href="#pay-fees"], a[href="#fees"], a[href="#payments"], a[href="#academics"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href');
+      if (href === '#admissions') activateAcadTab('acad-admissions');
+      else if (href === '#pay-fees' || href === '#fees' || href === '#payments') setFeesVisible(true);
+      else if (href === '#academics') activateAcadTab('acad-curriculum');
+    });
+  });
+
+  window.addEventListener('hashchange', handleAcadHash);
+  if (['#admissions', '#pay-fees', '#fees', '#payments'].includes(window.location.hash)) {
+    handleAcadHash();
   }
 }
 
@@ -582,11 +685,8 @@ function renderGallery(items) {
     <div class="gallery-item" data-idx="${idx}" tabindex="0" role="button" aria-label="View photo ${idx + 1}">
       <picture>
         <source srcset="${item.thumb}" type="image/webp">
-        <img src="${item.thumbJpg || item.thumb}" alt="Olive Nursery &amp; Primary School - Atapara school grounds" loading="lazy" decoding="async" width="280" height="270">
+        <img src="${item.thumbJpg || item.thumb}" alt="Olive Nursery and Primary School - Atapara" loading="lazy" decoding="async">
       </picture>
-      <div class="gallery-overlay">
-        <h4>${escapeHtml(item.categoryLabel || "School Photo")}</h4>
-      </div>
     </div>
   `).join('');
 

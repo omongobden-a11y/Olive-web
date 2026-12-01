@@ -204,6 +204,8 @@ function initDatabase() {
   try {
     db.exec("UPDATE staff_members SET name = REPLACE(name, 'Raimond Onanga', 'Onyanga Raymon') WHERE name LIKE '%Onanga%';");
     db.exec("UPDATE users SET full_name = REPLACE(full_name, 'Raimond Onanga', 'Onyanga Raymon') WHERE full_name LIKE '%Onanga%';");
+    db.exec("UPDATE news SET date_str = 'November 2026', title = 'Top Class Graduation Ceremony', excerpt = 'Joyful Top Class graduation celebration held on 27th November 2026 with parents, graduates, and staff.' WHERE title = 'P.7 Candidates Dedication Prayer Service';");
+    db.exec("UPDATE news SET date_str = 'November 2026', title = 'Pupils Parade & Academic Excellence', excerpt = 'Our pupils and dedicated teachers celebrating discipline, faith, and academic achievement.' WHERE title = 'Annual Parents Consultative General Meeting';");
   } catch (e) {
     // Ignore migration errors
   }
@@ -528,10 +530,10 @@ function initDatabase() {
     const now = new Date().toISOString();
     insertNews.run(
       crypto.randomUUID(),
-      'October 2026',
-      'P.7 Candidates Dedication Prayer Service',
-      'Our Primary Seven candidates were dedicated in earnest prayer with parents, staff, and clergy gathered to impart blessings.',
-      'Olive Nursery and Primary School hosted an inspiring spiritual dedication assembly for all Primary Seven candidates in preparation for their upcoming national Primary Leaving Examinations (PLE). Clergy from the local parishes, the Managing Director Madam Eveline, Head Teacher Mr. Denish Odyek, and devoted parents gathered at the school compound to impart blessings, wisdom, and encouragement. Candidates received personalized blessed scholastic packs and prayer cards.',
+      'November 2026',
+      'Top Class Graduation Ceremony',
+      'Joyful Top Class graduation celebration held on 27th November 2026 with parents, graduates, and staff.',
+      'Olive Nursery and Primary School - Atapara celebrated the Top Class Graduation Ceremony on 27th November 2026. Proud parents, clergy, Principal Director Mr. Bennard Atoo, Managing Director Madam Eveline, Head Teacher Mr. Denish Odyek, and our teaching staff presented certificates and portraits to our graduating Nursery Top Class learners.',
       'hero-dedication-prayer',
       1,
       now
@@ -539,19 +541,19 @@ function initDatabase() {
     insertNews.run(
       crypto.randomUUID(),
       'November 2026',
-      'Admissions Open for Academic Year 2027',
-      'Nursery (K-1 to K-3) and Primary (P.1 to P.7) admission positions are officially open for the upcoming year.',
-      'Olive Nursery and Primary School - Atapara announces open registration for the 2027 academic session. Parents seeking an academically rigorous, God-fearing, disciplined, and nurturing environment for their children are invited to obtain application forms online or directly from the school administration office in Awaimunga village, Ocini Parish, Kamdini.',
+      'Online Applications Open for 2027',
+      'Online applications are NOW OPEN! Physical admission of students starts on 11th January 2027.',
+      'Olive Nursery and Primary School - Atapara announces that online registration for the 2027 academic session is now open. Physical admission of students starts on 11th January 2027. Parents seeking an academically rigorous, God-fearing, disciplined, and nurturing environment are invited to apply online today.',
       'hero-teachers-staff',
       1,
       now
     );
     insertNews.run(
       crypto.randomUUID(),
-      'September 2026',
-      'Annual Parents Consultative General Meeting',
-      'Deliberations on student academic progression, school building upgrades, and term schedules.',
-      'The school management held a fruitful consultative assembly with our valued parents and guardians. Key resolutions included continuing the modernization of science demonstration kits, enhancing co-curricular sports resources, and maintaining transparent, affordable school fee structures for our community.',
+      'November 2026',
+      'Pupils Parade & Academic Excellence',
+      'Our pupils and dedicated teachers celebrating discipline, faith, and academic achievement.',
+      'Our learners, parents, and staff gathered in unity at the school compound in Awaimunga Village, Kamdini, to celebrate hard work, moral uprightness, and readiness for the 2027 academic year.',
       'hero-campus-entrance',
       1,
       now

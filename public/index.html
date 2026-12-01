@@ -120,16 +120,40 @@
               <span class="nav-link-text">Welcome</span>
               <span class="nav-arrow">›</span>
             </a>
-            <a href="#about" class="nav-link">
-              <span class="nav-link-icon">🏛️</span>
-              <span class="nav-link-text">About Us</span>
-              <span class="nav-arrow">›</span>
-            </a>
-            <a href="#academics" class="nav-link">
-              <span class="nav-link-icon">📚</span>
-              <span class="nav-link-text">Academics</span>
-              <span class="nav-arrow">›</span>
-            </a>
+
+            <!-- About Us with Nested Sub-Tabs (School Anthem, Core Values, Contact Us) -->
+            <div class="nav-group">
+              <div class="nav-group-header">
+                <a href="#about" class="nav-link nav-link-parent">
+                  <span class="nav-link-icon">🏛️</span>
+                  <span class="nav-link-text">About Us</span>
+                </a>
+                <button type="button" class="nav-submenu-toggle" aria-expanded="false" aria-label="Toggle About Us submenu">▾</button>
+              </div>
+              <div class="nav-submenu">
+                <a href="#about" class="nav-link nav-sublink">About Our School</a>
+                <a href="#anthem" class="nav-link nav-sublink">🎵 School Anthem</a>
+                <a href="#values" class="nav-link nav-sublink">⭐ Seven Core Values</a>
+                <a href="#contact" class="nav-link nav-sublink">📞 Contact Us</a>
+              </div>
+            </div>
+
+            <!-- Academics with Nested Sub-Tabs (Admissions 2027, Fees & Requirements) -->
+            <div class="nav-group">
+              <div class="nav-group-header">
+                <a href="#academics" class="nav-link nav-link-parent">
+                  <span class="nav-link-icon">📚</span>
+                  <span class="nav-link-text">Academics</span>
+                </a>
+                <button type="button" class="nav-submenu-toggle" aria-expanded="false" aria-label="Toggle Academics submenu">▾</button>
+              </div>
+              <div class="nav-submenu">
+                <a href="#academics" class="nav-link nav-sublink">Curriculum &amp; Classes</a>
+                <a href="#admissions" class="nav-link nav-sublink">📝 Admissions 2027</a>
+                <a href="#pay-fees" class="nav-link nav-sublink">💳 Fees &amp; Requirements</a>
+              </div>
+            </div>
+
             <a href="#staff" class="nav-link">
               <span class="nav-link-icon">👨‍🏫</span>
               <span class="nav-link-text">Teachers &amp; Staff</span>
@@ -143,26 +167,6 @@
             <a href="#gallery" class="nav-link">
               <span class="nav-link-icon">📸</span>
               <span class="nav-link-text">School Photos</span>
-              <span class="nav-arrow">›</span>
-            </a>
-            <a href="#anthem" class="nav-link">
-              <span class="nav-link-icon">🎵</span>
-              <span class="nav-link-text">School Anthem</span>
-              <span class="nav-arrow">›</span>
-            </a>
-            <a href="#admissions" class="nav-link">
-              <span class="nav-link-icon">📝</span>
-              <span class="nav-link-text">Admissions 2027</span>
-              <span class="nav-arrow">›</span>
-            </a>
-            <a href="#pay-fees" class="nav-link">
-              <span class="nav-link-icon">💳</span>
-              <span class="nav-link-text">Fees &amp; Requirements</span>
-              <span class="nav-arrow">›</span>
-            </a>
-            <a href="#contact" class="nav-link">
-              <span class="nav-link-icon">📞</span>
-              <span class="nav-link-text">Contact Us</span>
               <span class="nav-arrow">›</span>
             </a>
           </div>
@@ -188,7 +192,6 @@
           </button>
           <button id="btn-refresh" class="theme-toggle-btn" aria-label="Refresh page" title="Reload page">🔄</button>
           <button class="btn btn-outline btn-sm desktop-only-btn" id="btn-login" style="font-size:0.84rem; padding:7px 12px;">🔐 Login</button>
-          <button class="btn btn-primary btn-sm header-apply-btn" data-open-admission style="font-size:0.84rem; padding:7px 12px; flex-shrink:0;">Apply 2027</button>
           <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" title="Menu">
             <span></span>
             <span></span>
@@ -351,15 +354,18 @@
     <section id="about">
       <div class="container">
         <!-- Sub-Tabs Navigation Bar -->
-        <div class="about-tabs-bar kp-tabs-bar kp-tabs-3" role="tablist" aria-label="About Olive School">
+        <div class="about-tabs-bar kp-tabs-bar kp-tabs-4" role="tablist" aria-label="About Olive School">
           <button class="about-tab-btn kp-tab-btn kp-tab-navy active" role="tab" aria-selected="true" data-tab-target="about-story" id="tab-btn-story">
             <span class="kp-tab-label">About Our School</span>
           </button>
           <button class="about-tab-btn kp-tab-btn kp-tab-crimson" role="tab" aria-selected="false" data-tab-target="about-anthem" id="tab-btn-anthem">
-            <span class="kp-tab-label">School Anthem &amp; Lyrics</span>
+            <span class="kp-tab-label">School Anthem</span>
           </button>
           <button class="about-tab-btn kp-tab-btn kp-tab-olive" role="tab" aria-selected="false" data-tab-target="about-values" id="tab-btn-values">
-            <span class="kp-tab-label">Our Seven Core Values</span>
+            <span class="kp-tab-label">Core Values</span>
+          </button>
+          <button class="about-tab-btn kp-tab-btn kp-tab-burgundy" role="tab" aria-selected="false" data-tab-target="about-contact" id="tab-btn-contact">
+            <span class="kp-tab-label">Contact Us</span>
           </button>
         </div>
 
@@ -392,7 +398,10 @@
             </div>
 
             <div class="about-img-frame">
-              <img src="images/gallery/large/photo_06.webp" onerror="this.src='/images/gallery/large/photo_06.jpg'" alt="Olive School Top Class Graduation Ceremony in Atapara" loading="lazy" style="width:100%; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+              <picture>
+                <source srcset="images/gallery/large/photo_02.webp" type="image/webp">
+                <img src="images/gallery/large/photo_02.jpg" alt="Olive School Certificate Presentation" loading="lazy" decoding="async" class="body-cert-photo">
+              </picture>
             </div>
           </div>
         </div>
@@ -544,6 +553,106 @@
             </div>
           </div>
         </div>
+      
+        <!-- Sub-Tab 4: Contact Us (Under About Us) -->
+        <div class="about-tab-panel" id="about-contact" role="tabpanel">
+          <a id="contact" class="section-anchor-alias" aria-hidden="true"></a>
+          <div class="contact-grid">
+          <!-- Left: Information & Direct Channels -->
+          <div class="contact-info-card">
+            <span class="section-eyebrow">Direct Contact Channels</span>
+            <h2>Get in Touch with Olive</h2>
+            <p style="color:var(--text-muted); margin-bottom:28px;">Our school administration office welcomes visiting parents and guardians Monday to Friday from 7:30 AM to 5:00 PM.</p>
+
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h4 style="margin-bottom:2px;">Physical Address</h4>
+                <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
+                  Awaimunga Village, Ocini Parish, Kamdini Sub-county, Oyam District, Northern Uganda.
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h4 style="margin-bottom:2px;">Head Teacher's Desk</h4>
+                <p style="margin:0;"><a href="tel:0774496507" style="color:var(--crimson); font-weight:700;">0774496507</a> (Mr. Denish Odyek)</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">💼</div>
+              <div>
+                <h4 style="margin-bottom:2px;">Managing Director &amp; Bursar</h4>
+                <p style="margin:0;"><a href="tel:0773782383" style="color:var(--crimson); font-weight:700;">0773782383</a> (Madam Eveline)</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <h4 style="margin-bottom:2px;">Official Email</h4>
+                <p style="margin:0;"><a href="mailto:olivepri21@gmail.com" style="color:var(--crimson); font-weight:700;">olivepri21@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border-color);">
+              <h4 style="margin-bottom:10px;">💬 Quick WhatsApp Chat</h4>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="https://wa.me/256774496507?text=Hello%20Olive%20School,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" class="btn btn-outline btn-sm">Chat with Head Teacher</a>
+                <a href="https://wa.me/256773782383?text=Hello%20Madam%20Eveline,%20I%20have%20an%20inquiry%20regarding%20Olive%20School" target="_blank" class="btn btn-outline btn-sm">Chat with Director</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Contextual Routing Form -->
+          <div class="contact-form-card">
+            <h3>Send a Message (Automated Routing)</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">Your message will be automatically routed to the right officer and logged in our communication register.</p>
+
+            <form id="contact-routing-form">
+              <div class="form-group">
+                <label for="contact-name">Your Full Name *</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g. Patrick Ogwal" required>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group">
+                  <label for="contact-phone">Mobile Phone *</label>
+                  <input type="tel" id="contact-phone" class="form-control" placeholder="e.g. 0774496507" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="e.g. parent@gmail.com">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-dept">Send Message To Office *</label>
+                <select id="contact-dept" class="form-control" required>
+                  <option value="Admissions">Admissions (Joining the School)</option>
+                  <option value="Accounts">Accounts &amp; School Fees</option>
+                  <option value="Sports">Sports, Games &amp; Music</option>
+                  <option value="Administration">Head Teacher &amp; School Office</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Your Message or Inquiry *</label>
+                <textarea id="contact-message" class="form-control" rows="4" placeholder="How can our school assist you and your child?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Send Routed Message ➔
+              </button>
+
+              <div id="contact-form-alert"></div>
+            </form>
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -556,14 +665,29 @@
       </div>
     </div>
 
-    <!-- Academics Curriculum Section -->
+    <!-- Academics Curriculum, Admissions & Fees (Hiding Tab) Section -->
     <section id="academics">
       <div class="container">
-        <span class="section-eyebrow">What Children Learn</span>
-        <h2>From Baby Class to Primary Seven (P.7)</h2>
-        <p class="section-lead">We follow the Uganda Ministry of Education standards with extra care in reading, practical science, sports, debate, and Christian values so every learner succeeds.</p>
+        <span class="section-eyebrow">What Children Learn &amp; Joining Olive</span>
+        <h2>Academics, Admissions 2027 &amp; Fees</h2>
+        <p class="section-lead">Follow our Uganda Ministry of Education curriculum from Baby Class to Primary Seven (P.7), apply online for 2027, or open the Fees &amp; Requirements tab.</p>
 
-        <div class="academics-cards">
+        <!-- Kampala Parents-Style Academics Tabs -->
+        <div class="academics-tabs-bar kp-tabs-bar kp-tabs-3" role="tablist" aria-label="Academics Sections">
+          <button class="kp-tab-btn kp-tab-navy active" role="tab" aria-selected="true" data-acad-target="acad-curriculum" id="tab-btn-curriculum">
+            <span class="kp-tab-label">Curriculum &amp; Classes</span>
+          </button>
+          <button class="kp-tab-btn kp-tab-crimson" role="tab" aria-selected="false" data-acad-target="acad-admissions" id="tab-btn-admissions">
+            <span class="kp-tab-label">Admissions 2027</span>
+          </button>
+          <button class="kp-tab-btn kp-tab-olive kp-hiding-tab-btn" role="tab" aria-expanded="false" aria-controls="pay-fees" id="tab-btn-fees-toggle">
+            <span class="kp-tab-label">Fees &amp; Requirements <span class="hiding-tab-chevron">▾</span></span>
+          </button>
+        </div>
+
+        <!-- Academics Panel 1: Curriculum & Classes -->
+        <div class="acad-tab-panel active" id="acad-curriculum" role="tabpanel">
+          <div class="academics-cards">
           <!-- Nursery Section -->
           <div class="academic-card">
             <span class="academic-badge">Early Childhood Development</span>
@@ -654,7 +778,26 @@
             </tfoot>
           </table>
         </div>
-        <!-- Admissions Subsection (Inside Academics) -->
+
+          <!-- Body Certificate Photo #2 (No Caption) -->
+          <div class="body-spotlight-photo-wrap">
+            <picture>
+              <source srcset="images/gallery/large/photo_08.webp" type="image/webp">
+              <img src="images/gallery/large/photo_08.jpg" alt="Graduation Certificate Award" loading="lazy" decoding="async" class="body-cert-photo body-cert-landscape">
+            </picture>
+          </div>
+        </div>
+
+        <!-- Academics Panel 2: Admissions 2027 -->
+        <div class="acad-tab-panel" id="acad-admissions" role="tabpanel">
+          <!-- Body Certificate Photo #3 (No Caption) -->
+          <div class="body-spotlight-photo-wrap" style="margin-top:0; margin-bottom:28px;">
+            <picture>
+              <source srcset="images/gallery/large/photo_09.webp" type="image/webp">
+              <img src="images/gallery/large/photo_09.jpg" alt="Top Class Graduate Receiving Certificate" loading="lazy" decoding="async" class="body-cert-photo body-cert-landscape">
+            </picture>
+          </div>
+          <!-- Admissions Subsection (Inside Academics) -->
         <div id="admissions" style="margin-top:56px; padding-top:40px; border-top:2px solid var(--border-color);">
           <span class="section-eyebrow">Joining Olive School</span>
           <h2>Admissions for First Term 2027</h2>
@@ -692,7 +835,7 @@
 
           <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-primary" data-open-admission>
-              📝 Fill Online Application (Active 4 Jan – 14 Feb 2027)
+              📝 Apply Online Now (Physical Admission Starts 11 Jan 2027)
             </button>
             <a href="/api/admissions/form/download" target="_blank" class="btn btn-outline">
               🖨️ Download Printable Form (PDF)
@@ -703,14 +846,19 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Pay Fees Tab / Section: Official School Fees & Fees Calculator -->
-    <!-- Pay Fees Tab / Section: Official School Fees, Requirements & Fees Calculator -->
-    <section id="pay-fees" class="bg-subtle" style="padding: 70px 0;">
-      <a id="fees" style="display:none;"></a>
-      <a id="payments" style="display:none;"></a>
-      <div class="container">
+      <!-- Hiding Tab Panel: Fees & Requirements (Hidden by default, toggles on tap) -->
+      <div id="pay-fees" class="fees-hiding-panel bg-subtle" hidden>
+        <a id="fees" class="section-anchor-alias" aria-hidden="true"></a>
+        <a id="payments" class="section-anchor-alias" aria-hidden="true"></a>
+        <div class="fees-hiding-bar">
+          <div class="container fees-hiding-bar-inner">
+            <span>💳 Official School Fees, Requirements &amp; Calculator</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-hide-fees">Hide Fees &amp; Requirements ▲</button>
+          </div>
+        </div>
+        <div style="padding: 40px 0;">
+          <div class="container">
         <div style="text-align: center; margin-bottom: 40px;">
           <span class="section-eyebrow">Transparent &amp; Affordable</span>
           <h2>Official School Fees Structure &amp; Fees Calculator</h2>
@@ -990,6 +1138,9 @@
           </div>
         </div>
       </div>
+    
+        </div>
+      </div>
     </section>
 
     <!-- Staff & Leadership Directory -->
@@ -1023,6 +1174,14 @@
             <h3>Madam Sarah</h3>
             <div class="staff-role">Headmistress, Nursery &amp; SWT</div>
           </div>
+        </div>
+
+        <!-- Body Certificate Photo #4 (No Caption) -->
+        <div class="body-spotlight-photo-wrap">
+          <picture>
+            <source srcset="images/gallery/large/photo_17.webp" type="image/webp">
+            <img src="images/gallery/large/photo_17.jpg" alt="Graduation Certificate Presentation with Staff and Parents" loading="lazy" decoding="async" class="body-cert-photo body-cert-landscape">
+          </picture>
         </div>
       </div>
     </section>
@@ -1116,107 +1275,6 @@
 
         <div class="gallery-grid" id="gallery-grid">
           <!-- Populated dynamically with high-speed WebP photos from /api/content/gallery -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Automated Contextual Routing Contact Section -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Left: Information & Direct Channels -->
-          <div class="contact-info-card">
-            <span class="section-eyebrow">Direct Contact Channels</span>
-            <h2>Get in Touch with Olive</h2>
-            <p style="color:var(--text-muted); margin-bottom:28px;">Our school administration office welcomes visiting parents and guardians Monday to Friday from 7:30 AM to 5:00 PM.</p>
-
-            <div class="contact-item">
-              <div class="contact-icon">📍</div>
-              <div>
-                <h4 style="margin-bottom:2px;">Physical Address</h4>
-                <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
-                  Awaimunga Village, Ocini Parish, Kamdini Sub-county, Oyam District, Northern Uganda.
-                </p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon">📞</div>
-              <div>
-                <h4 style="margin-bottom:2px;">Head Teacher's Desk</h4>
-                <p style="margin:0;"><a href="tel:0774496507" style="color:var(--crimson); font-weight:700;">0774496507</a> (Mr. Denish Odyek)</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon">💼</div>
-              <div>
-                <h4 style="margin-bottom:2px;">Managing Director &amp; Bursar</h4>
-                <p style="margin:0;"><a href="tel:0773782383" style="color:var(--crimson); font-weight:700;">0773782383</a> (Madam Eveline)</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon">✉️</div>
-              <div>
-                <h4 style="margin-bottom:2px;">Official Email</h4>
-                <p style="margin:0;"><a href="mailto:olivepri21@gmail.com" style="color:var(--crimson); font-weight:700;">olivepri21@gmail.com</a></p>
-              </div>
-            </div>
-
-            <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border-color);">
-              <h4 style="margin-bottom:10px;">💬 Quick WhatsApp Chat</h4>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="https://wa.me/256774496507?text=Hello%20Olive%20School,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" class="btn btn-outline btn-sm">Chat with Head Teacher</a>
-                <a href="https://wa.me/256773782383?text=Hello%20Madam%20Eveline,%20I%20have%20an%20inquiry%20regarding%20Olive%20School" target="_blank" class="btn btn-outline btn-sm">Chat with Director</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Contextual Routing Form -->
-          <div class="contact-form-card">
-            <h3>Send a Message (Automated Routing)</h3>
-            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">Your message will be automatically routed to the right officer and logged in our communication register.</p>
-
-            <form id="contact-routing-form">
-              <div class="form-group">
-                <label for="contact-name">Your Full Name *</label>
-                <input type="text" id="contact-name" class="form-control" placeholder="e.g. Patrick Ogwal" required>
-              </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                <div class="form-group">
-                  <label for="contact-phone">Mobile Phone *</label>
-                  <input type="tel" id="contact-phone" class="form-control" placeholder="e.g. 0774496507" required>
-                </div>
-                <div class="form-group">
-                  <label for="contact-email">Email Address</label>
-                  <input type="email" id="contact-email" class="form-control" placeholder="e.g. parent@gmail.com">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-dept">Send Message To Office *</label>
-                <select id="contact-dept" class="form-control" required>
-                  <option value="Admissions">Admissions (Joining the School)</option>
-                  <option value="Accounts">Accounts &amp; School Fees</option>
-                  <option value="Sports">Sports, Games &amp; Music</option>
-                  <option value="Administration">Head Teacher &amp; School Office</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="contact-message">Your Message or Inquiry *</label>
-                <textarea id="contact-message" class="form-control" rows="4" placeholder="How can our school assist you and your child?" required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width:100%;">
-                Send Routed Message ➔
-              </button>
-
-              <div id="contact-form-alert"></div>
-            </form>
-          </div>
         </div>
       </div>
     </section>
