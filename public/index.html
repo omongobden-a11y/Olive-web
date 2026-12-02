@@ -671,7 +671,7 @@
                 <input type="text" id="contact-name" class="form-control" placeholder="e.g. Patrick Ogwal" required>
               </div>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-grid-2">
                 <div class="form-group">
                   <label for="contact-phone">Mobile Phone *</label>
                   <input type="tel" id="contact-phone" class="form-control" placeholder="e.g. 0774496507" required>
@@ -861,7 +861,7 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:24px; margin-bottom:28px;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:24px; margin-bottom:28px;">
             <!-- Simple 4 Steps to Join -->
             <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:24px;">
               <h3 style="color:var(--crimson); margin-bottom:12px;">Simple 4 Steps to Join</h3>
@@ -1090,7 +1090,7 @@
             <p class="section-lead" style="margin: 0 auto;">Official requirements issued by Headteacher <b>Mr. Odyek Denish</b> for all pupils reporting to school.</p>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 32px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-bottom: 32px;">
             <!-- Card 1: Day Scholars Requirements -->
             <div style="background: var(--bg-surface); border: 2px solid #8b1e2b; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm);">
               <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
@@ -1169,7 +1169,7 @@
           </div>
 
           <!-- Official Contacts & Resumption Notice Bar -->
-          <div style="background: linear-gradient(135deg, #1e191b, #2d0910); color: #fff; border-radius: var(--radius-md); padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
+          <div style="background: linear-gradient(135deg, #1e191b, #2d0910); color: #fff; border-radius: var(--radius-md); padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; align-items: center;">
             <div>
               <div style="color: var(--gold-light); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Term Resumption Date</div>
               <h3 style="color: #fff; margin: 4px 0 8px; font-size: 1.3rem;">📅 Term III 2026: Begins Monday, 14th September 2026</h3>
@@ -1459,7 +1459,7 @@
           <input type="text" name="child_name" id="app-child-name" class="form-control" required placeholder="e.g. Joshua Okello">
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="app-class">Class Applying For *</label>
             <select name="class_applied" id="app-class" class="form-control" required>
@@ -1484,7 +1484,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="app-dob">Date of Birth</label>
             <input type="date" name="date_of_birth" id="app-dob" class="form-control">
@@ -1504,7 +1504,7 @@
           <input type="text" name="guardian_name" id="app-guardian-name" class="form-control" required placeholder="e.g. Patrick Ogwal">
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="app-guardian-phone">Telephone (Active Mobile) *</label>
             <input type="tel" name="guardian_phone" id="app-guardian-phone" class="form-control" required placeholder="e.g. 0774496507">
@@ -1556,7 +1556,7 @@
           <input type="text" id="pay-student" class="form-control" required placeholder="e.g. Joshua Okello">
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="pay-class">Class *</label>
             <select id="pay-class" class="form-control" required>
@@ -1582,7 +1582,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="pay-amount">Amount (UGX) *</label>
             <input type="number" id="pay-amount" class="form-control" required value="280000" min="5000" step="1000">
@@ -1598,7 +1598,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="pay-phone">Parent Phone Number *</label>
             <input type="tel" id="pay-phone" class="form-control" required placeholder="0774496507">

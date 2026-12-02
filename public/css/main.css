@@ -690,7 +690,7 @@ nav.main-nav {
 }
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   divide-x: 1px solid var(--border-color);
 }
 .stat-item {
@@ -794,7 +794,7 @@ section.bg-subtle {
 /* Values Grid */
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 20px;
 }
 .value-card {
@@ -830,7 +830,7 @@ section.bg-subtle {
 /* Academics Section */
 .academics-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 24px;
   margin-bottom: 40px;
 }
@@ -1037,7 +1037,7 @@ table.data-table tfoot th {
 /* News Section */
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 28px;
 }
 .news-card {
@@ -1086,7 +1086,7 @@ table.data-table tfoot th {
 }
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
   grid-auto-rows: 270px;
 }
@@ -1192,7 +1192,7 @@ table.data-table tfoot th {
 /* Staff Directory */
 .staff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 22px;
 }
 .staff-card {
@@ -2460,7 +2460,7 @@ footer.site-footer {
 
 .anthem-lyrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 20px;
 }
 .anthem-stanza-card {
@@ -2868,4 +2868,31 @@ footer.site-footer {
   transform: scale(1.08);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   color: #ffffff;
+}
+/* Universal PC & Mobile Fit Guards (Zero Horizontal Zoom/Scroll) */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.about-grid > *,
+.admissions-hub-grid > *,
+.contact-grid > *,
+.welcome-remarks-card > *,
+.kp-tab-panels-wrap > * {
+  min-width: 0;
+}
+.brand-wrap,
+.brand-text {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
