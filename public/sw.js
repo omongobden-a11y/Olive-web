@@ -3,7 +3,7 @@
 // Enables offline reading and lightning-fast low-bandwidth caching
 // ==========================================================================
 
-const CACHE_NAME = 'olive-atapara-v12';
+const CACHE_NAME = 'olive-atapara-v13';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   '/js/fee-calculator.js',
   '/images/logo/crest.webp',
   '/images/logo/crest.jpg',
+  '/images/logo/icon-192.png',
   '/images/hero/hero-campus-entrance.webp',
   '/images/hero/hero-sports-assembly.webp',
   '/manifest.json'

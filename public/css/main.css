@@ -70,6 +70,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
+}
+html[data-text-size="large"] {
+  font-size: 18px;
 }
 
 body {
@@ -79,7 +84,8 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img {
@@ -513,9 +519,8 @@ nav.main-nav {
 .mobile-nav-backdrop {
   display: none;
 }
-.mobile-drawer-header {
-  display: none;
-}
+.mobile-drawer-header,
+.drawer-utility-panel,
 .mobile-drawer-actions {
   display: none;
 }
@@ -531,130 +536,150 @@ nav.main-nav {
   gap: 4px;
 }
 
-/* Hero Slider */
-.hero-section {
+/* Jeroma-Style Hero Slider (Clean Photo on Top, Caption & Controls Below) */
+.hero-section.jeroma-hero {
   position: relative;
-  background: var(--deep-burgundy);
+  background: #63111b;
   color: #ffffff;
   overflow: hidden;
-  min-height: min(85vh, 660px);
 }
 .slider-container {
   display: grid;
-  height: 100%;
-  min-height: min(85vh, 660px);
 }
 .slide {
   grid-area: 1 / 1;
-  position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
-  padding: 70px 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 .slide.active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   z-index: 1;
 }
-.slide-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center 30%;
-  transform: scale(1.05);
-  transition: transform 7s ease-out;
-  will-change: transform;
+.slide-media {
+  width: 100%;
+  background: #2d0910;
+  overflow: hidden;
 }
-.slide.active .slide-bg {
-  transform: scale(1);
+.slide-media picture {
+  display: block;
+  width: 100%;
 }
-.slide-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(32, 6, 12, 0.92) 0%, rgba(32, 6, 12, 0.65) 55%, rgba(32, 6, 12, 0.35) 100%);
+.slide-media img {
+  width: 100%;
+  height: clamp(230px, 46vw, 480px);
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
-.slide-content {
-  position: relative;
-  z-index: 2;
-  max-width: 650px;
+.slide-caption-bar {
+  background: linear-gradient(180deg, #63111b 0%, #4e0d15 100%);
+  padding: 26px 0 18px;
+}
+.slide-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .slide-badge {
-  display: inline-block;
-  background: var(--gold);
-  color: #241600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--gold-light);
   font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 5px 14px;
+  padding: 5px 12px;
   border-radius: var(--radius-sm);
-  margin-bottom: 16px;
 }
-.slide-content h1 {
+.slide-counter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+.slide-caption-bar h1,
+.slide-caption-bar h2 {
   color: #ffffff;
-  margin-bottom: 16px;
+  font-size: clamp(1.45rem, 3.2vw, 2.3rem);
+  line-height: 1.2;
+  margin-bottom: 10px;
 }
-.slide-content p {
-  color: #f5e4e7;
-  font-size: 1.18rem;
-  margin-bottom: 28px;
+.slide-caption-bar p {
+  color: #f7e8eb;
+  font-size: clamp(0.94rem, 1.5vw, 1.06rem);
+  line-height: 1.55;
+  margin-bottom: 18px;
+  max-width: 72ch;
 }
 .slide-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* Slider Controls */
-.slider-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-full);
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
+/* Jeroma-Style Bottom Controls Bar */
+.slide-controls-bar {
+  background: #4e0d15;
+  padding: 10px 0 18px;
+  border-bottom: 3px solid var(--gold);
+}
+.slide-controls-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 5;
-  transition: all var(--transition-fast);
+  justify-content: space-between;
+  gap: 16px;
 }
-.slider-arrow:hover {
-  background: var(--gold);
-  color: #1a1200;
-}
-.slider-arrow.prev { left: 20px; }
-.slider-arrow.next { right: 20px; }
-
 .slider-dots {
-  position: absolute;
-  bottom: 24px;
-  left: 0;
-  right: 0;
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  z-index: 5;
+  align-items: center;
+  gap: 8px;
 }
 .slider-dot {
-  width: 34px;
-  height: 4px;
+  width: 10px;
+  height: 10px;
   border: 0;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.32);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 999px;
   transition: background var(--transition-fast), width var(--transition-fast);
 }
 .slider-dot.active {
   background: var(--gold);
-  width: 50px;
+  width: 28px;
+}
+.slider-arrows-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.slider-arrow:hover, .slider-arrow.next {
+  background: var(--gold);
+  color: #1a1200;
+  border-color: var(--gold);
 }
 
 /* Highlights & Accreditation Strip */
@@ -1392,23 +1417,21 @@ footer.site-footer {
     visibility: visible;
   }
 
-  /* Slide-Out Navigation Drawer */
+  /* Jeroma-Style Full-Screen Mobile Navigation Menu */
   nav.main-nav {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(86vw, 360px);
+    inset: 0;
+    width: 100%;
     height: 100vh;
     height: 100dvh;
-    background: var(--bg-surface);
+    background: linear-gradient(180deg, #63111b 0%, #480c13 100%);
+    color: #ffffff;
     display: flex;
     flex-direction: column;
     padding: 0;
     gap: 0;
     transform: translateX(100%);
-    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 999;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -1417,14 +1440,15 @@ footer.site-footer {
     transform: translateX(0);
   }
 
-  /* Mobile Drawer Header */
+  /* Jeroma-Style Drawer Header */
   .mobile-drawer-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 18px;
-    border-bottom: 1px solid var(--border-color);
-    background: var(--bg-subtle);
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.18);
     flex-shrink: 0;
   }
   .mobile-drawer-brand {
@@ -1432,14 +1456,15 @@ footer.site-footer {
     align-items: center;
     gap: 10px;
     min-width: 0;
+    flex: 1;
   }
   .drawer-logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
     background: #fff;
     padding: 2px;
-    border: 1px solid var(--border-color);
+    border: 2px solid var(--gold);
     flex-shrink: 0;
   }
   .drawer-title-wrap {
@@ -1448,10 +1473,10 @@ footer.site-footer {
     min-width: 0;
   }
   .drawer-school-name {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.02rem;
-    color: var(--crimson);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: #ffffff;
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
@@ -1459,67 +1484,132 @@ footer.site-footer {
   }
   .drawer-school-motto {
     font-size: 0.68rem;
-    color: var(--text-muted);
+    color: var(--gold-light);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    font-weight: 600;
+    font-weight: 700;
+  }
+  .drawer-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .drawer-pill-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
   .mobile-drawer-close {
-    background: transparent;
-    border: 1px solid var(--border-color);
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-sm);
-    font-size: 1.15rem;
-    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    color: #ffffff;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     touch-action: manipulation;
-    transition: all var(--transition-fast);
     flex-shrink: 0;
   }
-  .mobile-drawer-close:hover, .mobile-drawer-close:active {
-    background: var(--bg-surface);
-    color: var(--crimson);
-    border-color: var(--crimson);
+
+  /* Jeroma-Style Visual Settings & Install App Bar */
+  .drawer-utility-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .drawer-utility-label {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .drawer-settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .drawer-setting-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .drawer-setting-btn.active {
+    background: var(--gold);
+    color: #1a1200;
+    border-color: var(--gold);
+  }
+  .drawer-install-btn {
+    background: #e6be6a;
+    color: #2d0910;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 
-  /* Mobile Navigation Links */
+  /* Jeroma-Style Mobile Navigation Links */
   .mobile-nav-links-wrap {
     display: flex;
     flex-direction: column;
-    padding: 12px 14px;
-    gap: 4px;
+    padding: 8px 18px 16px;
+    gap: 0;
     flex: 1;
-    overflow-y: auto;
   }
   .nav-link {
     display: flex;
     align-items: center;
     gap: 12px;
     width: 100%;
-    padding: 13px 14px;
-    border-radius: var(--radius-md);
-    font-size: 0.96rem;
-    font-weight: 600;
-    color: var(--text-main);
-    border: 1px solid transparent;
-    transition: all var(--transition-fast);
+    padding: 14px 4px;
+    border-radius: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    transition: color var(--transition-fast);
     text-decoration: none;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   .nav-link:hover, .nav-link:focus-visible, .nav-link:active {
-    background: var(--bg-subtle);
-    color: var(--crimson);
-    border-color: var(--border-color);
-    transform: translateX(4px);
+    background: transparent;
+    color: var(--gold-light);
+    transform: none;
   }
   .nav-link-icon {
     display: inline-flex;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     width: 24px;
     justify-content: center;
     flex-shrink: 0;
@@ -1532,7 +1622,7 @@ footer.site-footer {
   }
   .nav-arrow {
     display: inline-block;
-    color: var(--text-light);
+    color: rgba(255, 255, 255, 0.55);
     font-size: 1.25rem;
     font-weight: 400;
     margin-left: auto;
@@ -1543,16 +1633,20 @@ footer.site-footer {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 16px 14px;
-    border-top: 1px solid var(--border-color);
-    background: var(--bg-subtle);
+    padding: 16px 18px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(0, 0, 0, 0.18);
     flex-shrink: 0;
     margin-top: auto;
+  }
+  .mobile-drawer-actions .btn-outline {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
   }
   .mobile-drawer-footer {
     text-align: center;
     font-size: 0.78rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.8);
     margin-top: 4px;
     display: flex;
     flex-direction: column;
@@ -1650,22 +1744,21 @@ footer.site-footer {
     margin-left: 18px;
   }
 
-  /* Hero Slider */
-  .hero-section, .slider-container {
-    min-height: min(85svh, 540px);
+  /* Jeroma-Style Hero Slider on Mobile */
+  .slide-media img {
+    height: 230px;
   }
-  .slide {
-    padding: 36px 0;
+  .slide-caption-bar {
+    padding: 20px 0 14px;
   }
-  .slide-content h1 {
-    font-size: clamp(1.55rem, 6vw, 2.3rem);
-    line-height: 1.22;
-    margin-bottom: 12px;
+  .slide-caption-bar h1,
+  .slide-caption-bar h2 {
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem);
+    margin-bottom: 8px;
   }
-  .slide-content p {
-    font-size: 0.94rem;
-    line-height: 1.5;
-    margin-bottom: 18px;
+  .slide-caption-bar p {
+    font-size: 0.92rem;
+    margin-bottom: 16px;
   }
   .slide-actions {
     flex-direction: column;
@@ -1674,16 +1767,9 @@ footer.site-footer {
   }
   .slide-actions .btn {
     width: 100%;
-    padding: 12px 16px;
+    padding: 11px 16px;
     font-size: 0.92rem;
   }
-  .slider-arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 1.1rem;
-  }
-  .slider-arrow.prev { left: 8px; }
-  .slider-arrow.next { right: 8px; }
 
   /* Key Statistics Strip */
   .stats-grid {
@@ -2511,12 +2597,12 @@ footer.site-footer {
     display: flex;
     flex-direction: column;
     gap: 0;
-    margin: 0 -16px 26px;
-    width: calc(100% + 32px);
+    margin: 0 0 26px;
+    width: 100%;
     border-bottom: none;
     padding-bottom: 0;
-    overflow: visible;
-    border-radius: 0;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
   }
   .kp-tabs-wrapper .kp-tabs-bar {
     margin: 0;
@@ -2759,4 +2845,27 @@ footer.site-footer {
   .body-cert-landscape {
     max-height: 360px;
   }
+}
+
+/* Floating WhatsApp Quick Chat Button */
+.floating-wa-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  z-index: 950;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.floating-wa-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
 }

@@ -9,14 +9,21 @@
   "orientation": "portrait-primary",
   "icons": [
     {
+      "src": "/images/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "/images/logo/crest.webp",
       "sizes": "192x192 512x512",
       "type": "image/webp"
-    },
-    {
-      "src": "/images/logo/crest.jpg",
-      "sizes": "192x192 512x512",
-      "type": "image/jpeg"
     }
   ]
 }

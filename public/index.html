@@ -101,16 +101,35 @@
 
         <!-- Main Navigation (Desktop Bar & Mobile Slide-Out Drawer) -->
         <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main Navigation">
-          <!-- Mobile Drawer Header -->
+          <!-- Jeroma-Style Mobile Drawer Header -->
           <div class="mobile-drawer-header">
             <div class="mobile-drawer-brand">
-              <img src="images/logo/crest.webp" onerror="this.src='/images/logo/crest.jpg'" alt="Olive Crest" width="38" height="38" class="drawer-logo">
+              <img src="images/logo/crest.webp" onerror="this.src='/images/logo/crest.jpg'" alt="Olive Crest" width="42" height="42" class="drawer-logo">
               <div class="drawer-title-wrap">
-                <span class="drawer-school-name">Olive Primary School</span>
+                <span class="drawer-school-name">Olive Nursery &amp; Primary</span>
                 <span class="drawer-school-motto">Atapara · Toil to Gain</span>
               </div>
             </div>
-            <button id="mobile-menu-close" class="mobile-drawer-close" aria-label="Close navigation menu" title="Close Menu">✕</button>
+            <div class="drawer-header-actions">
+              <button type="button" class="drawer-pill-btn" id="btn-login-drawer-top">🔐 Login</button>
+              <button id="mobile-menu-close" class="mobile-drawer-close" aria-label="Close navigation menu" title="Close Menu">✕</button>
+            </div>
+          </div>
+
+          <!-- Jeroma-Style Visual Settings & Install App Bar -->
+          <div class="drawer-utility-panel">
+            <div class="drawer-utility-label">⚙️ VISUAL SETTINGS</div>
+            <div class="drawer-settings-row">
+              <button type="button" class="drawer-setting-btn" id="btn-text-large" aria-pressed="false">
+                <span>T</span> Large
+              </button>
+              <button type="button" class="drawer-setting-btn" id="btn-high-contrast" aria-pressed="false">
+                <span>👁</span> High Contrast
+              </button>
+            </div>
+            <button type="button" class="drawer-install-btn" id="btn-install-app">
+              📲 Install App
+            </button>
           </div>
 
           <!-- All Navigation Tabs -->
@@ -203,35 +222,48 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Slider Section -->
-    <section class="hero-section" id="hero-slider" aria-label="Featured Highlights">
+    <!-- Jeroma-Style Hero Slider Section (Photo on Top, Caption Below) -->
+    <section class="hero-section jeroma-hero" id="hero-slider" aria-label="Featured Highlights">
       <div class="slider-container">
-        <!-- Slide 1: Welcome & Campus -->
+        <!-- Slide 1 -->
         <div class="slide active">
-          <div class="slide-bg" style="background-image: url('images/hero/hero-campus-entrance.webp');"></div>
-          <div class="slide-overlay"></div>
-          <div class="container">
-            <div class="slide-content">
-              <span class="slide-badge">Academic Excellence in Oyam District</span>
+          <div class="slide-media">
+            <picture>
+              <source srcset="images/hero/hero-campus-entrance.webp" type="image/webp">
+              <img src="images/hero/hero-campus-entrance.jpg" alt="Olive Top Class Graduates Parade" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <div class="slide-caption-bar">
+            <div class="container">
+              <div class="slide-meta-row">
+                <span class="slide-badge">🎓 ACADEMIC EXCELLENCE</span>
+                <span class="slide-counter">1 / 4</span>
+              </div>
               <h1>A Strong Foundation for Every Child.</h1>
               <p>Olive Nursery and Primary School - Atapara guides children to acquire the knowledge, Christian values, discipline, and practical skills for lifelong success.</p>
               <div class="slide-actions">
                 <button class="btn btn-gold" data-open-admission>Apply to Join School</button>
                 <a href="#fees" class="btn btn-white">School Fees Calculator</a>
-                <a href="#gallery" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">See School Photos</a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Slide 2: Sports & Joy -->
+        <!-- Slide 2 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: url('images/hero/hero-sports-assembly.webp');"></div>
-          <div class="slide-overlay"></div>
-          <div class="container">
-            <div class="slide-content">
-              <span class="slide-badge">Holistic Co-Curriculars</span>
-              <h1>Sports, Music, Faith &amp; Teamwork.</h1>
+          <div class="slide-media">
+            <picture>
+              <source srcset="images/hero/hero-sports-assembly.webp" type="image/webp">
+              <img src="images/hero/hero-sports-assembly.jpg" alt="Olive Pupils at Graduation Ceremony" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="slide-caption-bar">
+            <div class="container">
+              <div class="slide-meta-row">
+                <span class="slide-badge">🏆 HOLISTIC CO-CURRICULARS</span>
+                <span class="slide-counter">2 / 4</span>
+              </div>
+              <h2>Sports, Music, Faith &amp; Teamwork.</h2>
               <p>Beyond classroom books: active athletics, inter-school football, netball, debating club, music, dance and drama nurture well-rounded champions.</p>
               <div class="slide-actions">
                 <a href="#academics" class="btn btn-gold">What Children Learn</a>
@@ -241,14 +273,21 @@
           </div>
         </div>
 
-        <!-- Slide 3: Dedicated Staff -->
+        <!-- Slide 3 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: url('images/hero/hero-teachers-staff.webp');"></div>
-          <div class="slide-overlay"></div>
-          <div class="container">
-            <div class="slide-content">
-              <span class="slide-badge">Qualified &amp; Caring Mentors</span>
-              <h1>Teachers Who Know Every Child by Name.</h1>
+          <div class="slide-media">
+            <picture>
+              <source srcset="images/hero/hero-teachers-staff.webp" type="image/webp">
+              <img src="images/hero/hero-teachers-staff.jpg" alt="Olive Dedicated Teaching Staff" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="slide-caption-bar">
+            <div class="container">
+              <div class="slide-meta-row">
+                <span class="slide-badge">👨‍🏫 CARING MENTORS</span>
+                <span class="slide-counter">3 / 4</span>
+              </div>
+              <h2>Teachers Who Know Every Child by Name.</h2>
               <p>Our experienced teaching faculty and attentive matrons work hand-in-hand with parents to ensure every learner flourishes academically and emotionally.</p>
               <div class="slide-actions">
                 <a href="#staff" class="btn btn-gold">Meet the Leadership</a>
@@ -258,15 +297,22 @@
           </div>
         </div>
 
-        <!-- Slide 4: Spiritual Grounding & P.7 Dedication -->
+        <!-- Slide 4 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: url('images/hero/hero-dedication-prayer.webp');"></div>
-          <div class="slide-overlay"></div>
-          <div class="container">
-            <div class="slide-content">
-              <span class="slide-badge">Faith and Character</span>
-              <h1>Hardworking, God-Fearing, Resourceful.</h1>
-              <p>Guided by our motto "Toil to Gain", we instill moral uprightness, empathy, integrity, and diligence into the next generation of Ugandan leaders.</p>
+          <div class="slide-media">
+            <picture>
+              <source srcset="images/hero/hero-dedication-prayer.webp" type="image/webp">
+              <img src="images/hero/hero-dedication-prayer.jpg" alt="Olive Top Class Graduates Seated" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="slide-caption-bar">
+            <div class="container">
+              <div class="slide-meta-row">
+                <span class="slide-badge">🙏 FAITH AND CHARACTER</span>
+                <span class="slide-counter">4 / 4</span>
+              </div>
+              <h2>Hardworking, God-Fearing, Resourceful.</h2>
+              <p>Guided by our motto “Toil to Gain”, we instill moral uprightness, empathy, integrity, and diligence into the next generation of Ugandan leaders.</p>
               <div class="slide-actions">
                 <button class="btn btn-gold" data-open-admission>Enroll Your Child Today</button>
                 <a href="#about" class="btn btn-white">Our Vision &amp; Mission</a>
@@ -276,9 +322,16 @@
         </div>
       </div>
 
-      <button class="slider-arrow prev" id="slider-prev" aria-label="Previous Slide">❮</button>
-      <button class="slider-arrow next" id="slider-next" aria-label="Next Slide">❯</button>
-      <div class="slider-dots" id="slider-dots"></div>
+      <!-- Jeroma-Style Bottom Controls Bar -->
+      <div class="slide-controls-bar">
+        <div class="container slide-controls-inner">
+          <div class="slider-dots" id="slider-dots"></div>
+          <div class="slider-arrows-group">
+            <button class="slider-arrow prev" id="slider-prev" aria-label="Previous Slide">◀</button>
+            <button class="slider-arrow next" id="slider-next" aria-label="Next Slide">▶</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Key Statistics & Accreditation Bar -->
@@ -1289,11 +1342,17 @@
         <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
           
           <a href="#admissions" class="btn btn-outline btn-sm">👨‍👩‍👧 Join Our School</a>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-install-app-footer">📲 Install Olive App</button>
           <a href="https://uneb.ac.ug" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🏛️ National UNEB Portal</a>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Floating WhatsApp Quick Chat Button -->
+  <a href="https://wa.me/256774496507?text=Hello%20Olive%20School%20Atapara,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Chat on WhatsApp" title="Chat with Olive School on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+  </a>
 
   <!-- Site Footer -->
   <footer class="site-footer" role="contentinfo">

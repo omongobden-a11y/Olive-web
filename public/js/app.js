@@ -4,6 +4,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initVisualSettings();
   initMobileMenu();
   initAboutTabs();
   initAcademicsTabs();
@@ -17,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initUserAuthModal();
   initContactForm();
   initPWA();
+  initPWAInstall();
   if (window.initFeeCalculator) {
     window.initFeeCalculator();
   }
@@ -160,8 +162,10 @@ function initMobileMenu() {
     });
   });
 
-  if (mobileLoginBtn) {
-    mobileLoginBtn.addEventListener('click', () => {
+  const drawerTopLoginBtn = document.getElementById('btn-login-drawer-top');
+  [mobileLoginBtn, drawerTopLoginBtn].forEach(btn => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
       closeMenu();
       const loginModal = document.getElementById('user-auth-modal');
       if (loginModal) {
@@ -169,7 +173,7 @@ function initMobileMenu() {
         document.body.style.overflow = 'hidden';
       }
     });
-  }
+  });
 
   nav.querySelectorAll('[data-open-admission]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1309,4 +1313,99 @@ function initUserAuthModal() {
       if (u && u.name && loginBtn) { loginBtn.textContent = '👤 ' + u.name.split(' ')[0]; }
     } catch (e) {}
   }
+}
+
+// Jeroma-Style Visual Settings (Large Text & High Contrast / Dark Mode)
+function initVisualSettings() {
+  const largeBtn = document.getElementById('btn-text-large');
+  const contrastBtn = document.getElementById('btn-high-contrast');
+
+  if (localStorage.getItem('olive_text_size') === 'large') {
+    document.documentElement.setAttribute('data-text-size', 'large');
+    if (largeBtn) {
+      largeBtn.classList.add('active');
+      largeBtn.setAttribute('aria-pressed', 'true');
+    }
+  }
+
+  if (largeBtn) {
+    largeBtn.addEventListener('click', () => {
+      const isLarge = document.documentElement.getAttribute('data-text-size') === 'large';
+      if (isLarge) {
+        document.documentElement.removeAttribute('data-text-size');
+        localStorage.setItem('olive_text_size', 'normal');
+        largeBtn.classList.remove('active');
+        largeBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        document.documentElement.setAttribute('data-text-size', 'large');
+        localStorage.setItem('olive_text_size', 'large');
+        largeBtn.classList.add('active');
+        largeBtn.setAttribute('aria-pressed', 'true');
+      }
+    });
+  }
+
+  function syncContrastState() {
+    if (!contrastBtn) return;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    contrastBtn.classList.toggle('active', isDark);
+    contrastBtn.setAttribute('aria-pressed', String(isDark));
+  }
+  syncContrastState();
+
+  if (contrastBtn) {
+    contrastBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const nextTheme = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('olive_theme', nextTheme);
+      updateThemeIcon(nextTheme);
+      syncContrastState();
+    });
+  }
+}
+
+// PWA Install App Prompt Handler
+function initPWAInstall() {
+  let deferredPrompt = null;
+  const installBtns = [
+    document.getElementById('btn-install-app'),
+    document.getElementById('btn-install-app-footer')
+  ].filter(Boolean);
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    installBtns.forEach(btn => {
+      btn.textContent = '✅ App Installed';
+      btn.disabled = true;
+    });
+  });
+
+  installBtns.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        alert('Olive School App is already installed on your device!');
+        return;
+      }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          deferredPrompt = null;
+        }
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if (isIOS) {
+          alert('To install Olive School App on iPhone/iPad:\n1. Tap the Share button at the bottom of Safari.\n2. Scroll down and tap "Add to Home Screen".');
+        } else {
+          alert('To install Olive School App on Android:\n1. Tap the browser Menu (⋮) in the top right.\n2. Tap "Install app" or "Add to Home screen".');
+        }
+      }
+    });
+  });
 }
