@@ -23,7 +23,8 @@
   <!-- Google Web Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/main.css">
@@ -59,15 +60,6 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Emergency Announcement Banner -->
-  <aside id="alert-banner" class="emergency-banner banner-announcement" role="alert">
-    <div class="container banner-content">
-      <span class="banner-badge">Notice</span>
-      <span id="alert-banner-text">📢 Online Applications for First Term 2027 are NOW OPEN! Physical admission of students starts on 11th January 2027 (Closing 14th February 2027).</span>
-    </div>
-    <button id="alert-banner-close" class="banner-close" aria-label="Dismiss notice" title="Dismiss notice">✕</button>
-  </aside>
 
   <!-- News Marquee Ticker -->
   <div class="marquee-ticker" role="region" aria-label="School Announcements">
@@ -111,25 +103,10 @@
               </div>
             </div>
             <div class="drawer-header-actions">
+              <button type="button" class="drawer-pill-btn" id="btn-drawer-settings-toggle" aria-expanded="false">⚙️ Settings</button>
               <button type="button" class="drawer-pill-btn" id="btn-login-drawer-top">🔐 Login</button>
               <button id="mobile-menu-close" class="mobile-drawer-close" aria-label="Close navigation menu" title="Close Menu">✕</button>
             </div>
-          </div>
-
-          <!-- Jeroma-Style Visual Settings & Install App Bar -->
-          <div class="drawer-utility-panel">
-            <div class="drawer-utility-label">⚙️ VISUAL SETTINGS</div>
-            <div class="drawer-settings-row">
-              <button type="button" class="drawer-setting-btn" id="btn-text-large" aria-pressed="false">
-                <span>T</span> Large
-              </button>
-              <button type="button" class="drawer-setting-btn" id="btn-high-contrast" aria-pressed="false">
-                <span>👁</span> High Contrast
-              </button>
-            </div>
-            <button type="button" class="drawer-install-btn" id="btn-install-app">
-              📲 Install App
-            </button>
           </div>
 
           <!-- All Navigation Tabs -->
@@ -206,6 +183,24 @@
         </nav>
 
         <div class="nav-actions">
+          <div class="settings-menu-wrap">
+            <button id="btn-settings-toggle" class="theme-toggle-btn" aria-label="Open Settings" aria-expanded="false" aria-controls="settings-dropdown" title="Visual Settings &amp; Install App">⚙️</button>
+            <div id="settings-dropdown" class="settings-dropdown" hidden>
+              <div class="settings-dropdown-header">
+                <span>⚙️ Visual &amp; App Settings</span>
+                <button type="button" id="btn-settings-close" class="settings-close-btn" aria-label="Close Settings">✕</button>
+              </div>
+              <div class="settings-grid-btns">
+                <button type="button" class="settings-item-btn" id="btn-text-large" aria-pressed="false">T Large Text</button>
+                <button type="button" class="settings-item-btn" id="btn-high-contrast" aria-pressed="false">👁 High Contrast</button>
+                <button type="button" class="settings-item-btn" id="btn-setting-hide-about-tabs" aria-pressed="false">Hide About Tabs</button>
+                <button type="button" class="settings-item-btn" id="btn-setting-hide-acad-tabs" aria-pressed="false">Hide Academics Tabs</button>
+              </div>
+              <button type="button" class="drawer-install-btn" id="btn-install-app" style="width:100%; margin-top:10px;">
+                📲 Install App
+              </button>
+            </div>
+          </div>
           <button id="theme-toggle" class="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle dark/light mode">
             <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
@@ -407,7 +402,10 @@
     <section id="about">
       <div class="container">
         <!-- Sub-Tabs Navigation Bar -->
-        <div class="about-tabs-bar kp-tabs-bar kp-tabs-4" role="tablist" aria-label="About Olive School">
+        <div class="section-tabs-toggle-row">
+          <button type="button" class="btn btn-outline btn-sm section-tabs-toggle" id="btn-toggle-about-tabs" aria-expanded="true">Hide About Us Tabs ▲</button>
+        </div>
+        <div class="about-tabs-bar kp-tabs-bar kp-tabs-4" id="about-tabs-bar" role="tablist" aria-label="About Olive School">
           <button class="about-tab-btn kp-tab-btn kp-tab-navy active" role="tab" aria-selected="true" data-tab-target="about-story" id="tab-btn-story">
             <span class="kp-tab-label">About Our School</span>
           </button>
@@ -726,7 +724,10 @@
         <p class="section-lead">Follow our Uganda Ministry of Education curriculum from Baby Class to Primary Seven (P.7), apply online for 2027, or open the Fees &amp; Requirements tab.</p>
 
         <!-- Kampala Parents-Style Academics Tabs -->
-        <div class="academics-tabs-bar kp-tabs-bar kp-tabs-3" role="tablist" aria-label="Academics Sections">
+        <div class="section-tabs-toggle-row">
+          <button type="button" class="btn btn-outline btn-sm section-tabs-toggle" id="btn-toggle-acad-tabs" aria-expanded="true">Hide Academics Tabs ▲</button>
+        </div>
+        <div class="academics-tabs-bar kp-tabs-bar kp-tabs-3" id="academics-tabs-bar" role="tablist" aria-label="Academics Sections">
           <button class="kp-tab-btn kp-tab-navy active" role="tab" aria-selected="true" data-acad-target="acad-curriculum" id="tab-btn-curriculum">
             <span class="kp-tab-label">Curriculum &amp; Classes</span>
           </button>
@@ -1329,6 +1330,9 @@
         <div class="gallery-grid" id="gallery-grid">
           <!-- Populated dynamically with high-speed WebP photos from /api/content/gallery -->
         </div>
+        <div id="gallery-more-wrap" style="text-align:center; margin-top:24px;" hidden>
+          <button type="button" class="btn btn-outline" id="btn-gallery-more">Show More Photos ▾</button>
+        </div>
       </div>
     </section>
 
@@ -1739,52 +1743,6 @@
           <button type="button" id="btn-submit-reset" class="btn btn-gold" style="width:100%;">
             Reset Password &amp; Recover Account ➔
           </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Welcome & 2027 Admissions Notice Flyer Modal -->
-  <div id="welcome-flyer-modal" class="app-modal flyer-modal" role="dialog" aria-modal="true" aria-label="2027 Admissions &amp; Welcome Notice">
-    <div class="flyer-dialog">
-      <div class="flyer-body">
-        <div class="flyer-photo-col">
-          <img src="images/hero/hero-campus-entrance.webp" onerror="this.src='/images/hero/hero-campus-entrance.jpg'" alt="Olive Nursery and Primary School - Atapara Campus">
-        </div>
-        <div class="flyer-info-col">
-          <div class="flyer-kicker">OLIVE NURSERY &amp; PRIMARY SCHOOL</div>
-          <h2 class="flyer-title">ADMISSIONS<br><span>2027 OPEN</span></h2>
-
-          <div class="flyer-date-block">
-            <span class="flyer-date-label">ONLINE APPLICATIONS</span>
-            <div class="flyer-date-pill">OPEN NOW — APPLY TODAY</div>
-          </div>
-
-          <div class="flyer-date-block">
-            <span class="flyer-date-label">PHYSICAL ADMISSION OF STUDENTS STARTS</span>
-            <div class="flyer-date-pill">MONDAY, 11TH JANUARY 2027</div>
-          </div>
-
-          <div class="flyer-date-block">
-            <span class="flyer-date-label">NURSERY (K-1 TO K-3) &amp; PRIMARY (P.1 TO P.7)</span>
-            <div class="flyer-date-pill">DAY &amp; BOARDING SECTIONS</div>
-          </div>
-
-          <button type="button" class="btn btn-gold flyer-apply-btn" data-open-admission id="flyer-apply-btn">
-            Apply Online Now ➔
-          </button>
-        </div>
-      </div>
-
-      <div class="flyer-footer">
-        <div class="flyer-contact-details">
-          <div><b>Tel:</b> 0782053937 / 0774496507 / 0773782383</div>
-          <div>Awaimunga Village, Ocini Parish, Kamdini, Oyam District</div>
-          <div>Email: olivepri21@gmail.com · Motto: Toil to Gain</div>
-        </div>
-        <div class="flyer-footer-right">
-          <img src="images/logo/crest.webp" onerror="this.src='/images/logo/crest.jpg'" alt="Olive Crest" class="flyer-crest">
-          <button type="button" id="welcome-flyer-close" class="flyer-close-btn" aria-label="Close notice">✕</button>
         </div>
       </div>
     </div>

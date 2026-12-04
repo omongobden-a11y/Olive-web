@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initGallery();
   initCalendarFilter();
   initModals();
-  initWelcomeFlyerModal();
   initUserAuthModal();
   initContactForm();
   initPWA();
@@ -36,22 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Emergency banner dismiss
-  const alertBanner = document.getElementById('alert-banner');
-  const alertCloseBtn = document.getElementById('alert-banner-close');
-  if (alertBanner) {
-    alertBanner.addEventListener('click', () => {
-      alertBanner.style.display = 'none';
-      alertBanner.hidden = true;
-    });
-  }
-  if (alertCloseBtn && alertBanner) {
-    alertCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      alertBanner.style.display = 'none';
-      alertBanner.hidden = true;
-    });
-  }
 });
 
 // Theme Management (Light / Dark)
@@ -464,77 +447,12 @@ function initNewsEventsTabs() {
   }
 }
 
-// Welcome & 2027 Admissions Flyer Modal (once per session)
-function initWelcomeFlyerModal() {
-  const flyerModal = document.getElementById('welcome-flyer-modal');
-  const closeBtn = document.getElementById('welcome-flyer-close');
-  const applyBtn = document.getElementById('flyer-apply-btn');
-  if (!flyerModal) return;
-
-  function closeFlyer() {
-    flyerModal.classList.remove('active');
-    document.body.style.overflow = '';
-    try { sessionStorage.setItem('olive_flyer_seen', '1'); } catch (e) {}
-  }
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeFlyer);
-  }
-  flyerModal.addEventListener('click', (e) => {
-    if (e.target === flyerModal) closeFlyer();
-  });
-  if (applyBtn) {
-    applyBtn.addEventListener('click', () => {
-      flyerModal.classList.remove('active');
-      try { sessionStorage.setItem('olive_flyer_seen', '1'); } catch (e) {}
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && flyerModal.classList.contains('active')) {
-      closeFlyer();
-    }
-  });
-
-  let alreadySeen = false;
-  try { alreadySeen = sessionStorage.getItem('olive_flyer_seen') === '1'; } catch (e) {}
-  if (!alreadySeen) {
-    setTimeout(() => {
-      const anyModalActive = document.querySelector('.app-modal.active');
-      if (!anyModalActive) {
-        flyerModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    }, 650);
-  }
-}
-
 // Load dynamic content from Backend API
 async function initContent() {
   try {
     const res = await fetch('/api/content/all');
     if (!res.ok) throw new Error('Network response error');
     const data = await res.json();
-
-    // 1. Alert Banner
-    const bannerEl = document.getElementById('alert-banner');
-    if (bannerEl && data.alert && data.alert.enabled && data.alert.message) {
-      const msgEl = document.getElementById('alert-banner-text');
-      if (msgEl) msgEl.textContent = data.alert.message;
-      bannerEl.hidden = false;
-      bannerEl.className = `emergency-banner banner-${data.alert.type || 'announcement'}`;
-      bannerEl.style.cursor = 'pointer';
-      bannerEl.title = 'Tap anywhere to dismiss this notice';
-      const dismissBanner = () => { bannerEl.hidden = true; bannerEl.style.display = 'none'; };
-      bannerEl.onclick = dismissBanner;
-      bannerEl.addEventListener('touchend', (e) => { e.preventDefault(); dismissBanner(); }, { passive: false });
-
-      const closeBtn = document.getElementById('alert-banner-close');
-      if (closeBtn) {
-        closeBtn.onclick = (e) => { e.stopPropagation(); dismissBanner(); };
-        closeBtn.addEventListener('touchend', (e) => { e.stopPropagation(); e.preventDefault(); dismissBanner(); }, { passive: false });
-      }
-    }
 
     // 2. Ticker notices
     const trackEl = document.getElementById('ticker-track');
@@ -654,6 +572,9 @@ function initCalendarFilter() {
 let galleryItems = [];
 let currentLightboxIdx = 0;
 
+let galleryShowAll = false;
+let currentGalleryList = [];
+
 async function initGallery() {
   const grid = document.getElementById('gallery-grid');
   if (!grid) return;
@@ -661,9 +582,18 @@ async function initGallery() {
   try {
     const res = await fetch('/api/content/gallery?limit=40');
     galleryItems = await res.json();
-    renderGallery(galleryItems);
+    currentGalleryList = galleryItems;
+    renderGallery(currentGalleryList);
   } catch (err) {
     console.error('Gallery loading failed:', err);
+  }
+
+  const moreBtn = document.getElementById('btn-gallery-more');
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+      galleryShowAll = true;
+      renderGallery(currentGalleryList);
+    });
   }
 
   // Gallery category tabs
@@ -673,19 +603,32 @@ async function initGallery() {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       const cat = tab.dataset.category;
-      if (cat === 'all') {
-        renderGallery(galleryItems);
-      } else {
-        renderGallery(galleryItems.filter(item => item.category === cat));
-      }
+      galleryShowAll = false;
+      currentGalleryList = cat === 'all' ? galleryItems : galleryItems.filter(item => item.category === cat);
+      renderGallery(currentGalleryList);
     });
   });
 }
 
 function renderGallery(items) {
   const grid = document.getElementById('gallery-grid');
+  const moreWrap = document.getElementById('gallery-more-wrap');
+  const moreBtn = document.getElementById('btn-gallery-more');
   if (!grid) return;
-  grid.innerHTML = items.map((item, idx) => `
+
+  const limit = galleryShowAll ? items.length : 6;
+  const visibleItems = items.slice(0, limit);
+
+  if (moreWrap && moreBtn) {
+    if (items.length > limit) {
+      moreWrap.hidden = false;
+      moreBtn.textContent = `Show More Photos (${items.length - limit} more) ▾`;
+    } else {
+      moreWrap.hidden = true;
+    }
+  }
+
+  grid.innerHTML = visibleItems.map((item, idx) => `
     <div class="gallery-item" data-idx="${idx}" tabindex="0" role="button" aria-label="View photo ${idx + 1}">
       <picture>
         <source srcset="${item.thumb}" type="image/webp">
@@ -1315,11 +1258,73 @@ function initUserAuthModal() {
   }
 }
 
-// Jeroma-Style Visual Settings (Large Text & High Contrast / Dark Mode)
+// Jeroma-Style Visual & Tab Settings (Hidden under Settings button)
 function initVisualSettings() {
+  const toggleBtn = document.getElementById('btn-settings-toggle');
+  const drawerToggleBtn = document.getElementById('btn-drawer-settings-toggle');
+  const closeBtn = document.getElementById('btn-settings-close');
+  const dropdown = document.getElementById('settings-dropdown');
   const largeBtn = document.getElementById('btn-text-large');
   const contrastBtn = document.getElementById('btn-high-contrast');
 
+  const aboutTabsBar = document.getElementById('about-tabs-bar');
+  const aboutToggleBtn = document.getElementById('btn-toggle-about-tabs');
+  const settingAboutBtn = document.getElementById('btn-setting-hide-about-tabs');
+
+  const acadTabsBar = document.getElementById('academics-tabs-bar');
+  const acadToggleBtn = document.getElementById('btn-toggle-acad-tabs');
+  const settingAcadBtn = document.getElementById('btn-setting-hide-acad-tabs');
+
+  function setSettingsOpen(open) {
+    if (!dropdown) return;
+    dropdown.hidden = !open;
+    dropdown.classList.toggle('open', open);
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+    if (drawerToggleBtn) drawerToggleBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  if (toggleBtn && dropdown) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSettingsOpen(dropdown.hidden);
+    });
+  }
+
+  if (drawerToggleBtn && dropdown) {
+    drawerToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // Close mobile drawer so settings panel is cleanly visible
+      const nav = document.getElementById('main-nav');
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const backdrop = document.getElementById('mobile-nav-backdrop');
+      if (nav) nav.classList.remove('open');
+      if (menuBtn) { menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+      if (backdrop) backdrop.classList.remove('active');
+      document.body.style.overflow = '';
+      setSettingsOpen(true);
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSettingsOpen(false);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (dropdown && !dropdown.hidden && !dropdown.contains(e.target) && e.target !== toggleBtn && e.target !== drawerToggleBtn) {
+      setSettingsOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdown && !dropdown.hidden) {
+      setSettingsOpen(false);
+    }
+  });
+
+  // Large Text Toggle
   if (localStorage.getItem('olive_text_size') === 'large') {
     document.documentElement.setAttribute('data-text-size', 'large');
     if (largeBtn) {
@@ -1345,6 +1350,7 @@ function initVisualSettings() {
     });
   }
 
+  // High Contrast / Dark Mode Toggle
   function syncContrastState() {
     if (!contrastBtn) return;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1361,6 +1367,43 @@ function initVisualSettings() {
       localStorage.setItem('olive_theme', nextTheme);
       updateThemeIcon(nextTheme);
       syncContrastState();
+    });
+  }
+
+  // Hiding Tabs Option for About Us & Academics
+  function setTabsHidden(bar, sectionBtn, settingBtn, label, hide) {
+    if (!bar) return;
+    bar.hidden = hide;
+    if (sectionBtn) {
+      sectionBtn.setAttribute('aria-expanded', String(!hide));
+      sectionBtn.textContent = hide ? `Show ${label} Tabs ▾` : `Hide ${label} Tabs ▲`;
+    }
+    if (settingBtn) {
+      settingBtn.classList.toggle('active', hide);
+      settingBtn.setAttribute('aria-pressed', String(hide));
+      settingBtn.textContent = hide ? `Show ${label} Tabs` : `Hide ${label} Tabs`;
+    }
+  }
+
+  if (aboutToggleBtn && aboutTabsBar) {
+    aboutToggleBtn.addEventListener('click', () => {
+      setTabsHidden(aboutTabsBar, aboutToggleBtn, settingAboutBtn, 'About Us', !aboutTabsBar.hidden);
+    });
+  }
+  if (settingAboutBtn && aboutTabsBar) {
+    settingAboutBtn.addEventListener('click', () => {
+      setTabsHidden(aboutTabsBar, aboutToggleBtn, settingAboutBtn, 'About Us', !aboutTabsBar.hidden);
+    });
+  }
+
+  if (acadToggleBtn && acadTabsBar) {
+    acadToggleBtn.addEventListener('click', () => {
+      setTabsHidden(academicsTabsBar, acadToggleBtn, settingAcadBtn, 'Academics', !academicsTabsBar.hidden);
+    });
+  }
+  if (settingAcadBtn && acadTabsBar) {
+    settingAcadBtn.addEventListener('click', () => {
+      setTabsHidden(academicsTabsBar, acadToggleBtn, settingAcadBtn, 'Academics', !academicsTabsBar.hidden);
     });
   }
 }

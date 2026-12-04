@@ -408,9 +408,9 @@ nav.main-nav {
   flex-shrink: 1;
 }
 .nav-link {
-  padding: 6px 10px;
+  padding: 6px 8px;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text-main);
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
@@ -2895,4 +2895,135 @@ footer.site-footer {
     max-width: 100%;
     white-space: normal;
   }
+}
+
+/* Settings Dropdown Panel (Hidden by Default under ⚙️ Settings) */
+.settings-menu-wrap {
+  position: relative;
+}
+.settings-dropdown[hidden],
+.kp-tabs-bar[hidden],
+.about-tabs-bar[hidden] {
+  display: none !important;
+}
+.settings-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(92vw, 310px);
+  background: var(--bg-surface);
+  border: 2px solid var(--crimson);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 14px;
+  z-index: 1050;
+  animation: fadeIn 0.2s ease;
+}
+.settings-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--crimson);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+.settings-close-btn {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.settings-grid-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.settings-item-btn {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  min-height: 44px;
+  transition: all var(--transition-fast);
+}
+.settings-item-btn.active {
+  background: var(--crimson);
+  color: #ffffff;
+  border-color: var(--crimson);
+}
+.drawer-install-btn {
+  background: #e6be6a;
+  color: #2d0910;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* Section Tabs Hide/Show Toggle Row (About Us & Academics) */
+.section-tabs-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+.section-tabs-toggle {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  min-height: 36px;
+}
+
+/* Clear Android Tap / Active Feedback on All Interactive Buttons */
+.btn,
+.kp-tab-btn,
+.chip,
+.theme-toggle-btn,
+.mobile-menu-btn,
+.settings-item-btn,
+.drawer-install-btn,
+.slider-arrow {
+  -webkit-tap-highlight-color: rgba(212, 154, 22, 0.35);
+  touch-action: manipulation;
+  user-select: none;
+}
+.btn:active,
+.kp-tab-btn:active,
+.chip:active,
+.theme-toggle-btn:active,
+.mobile-menu-btn:active,
+.settings-item-btn:active,
+.drawer-install-btn:active,
+.slider-arrow:active {
+  transform: scale(0.96);
+  filter: brightness(0.92);
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.btn:focus-visible,
+.kp-tab-btn:focus-visible,
+.chip:focus-visible,
+.theme-toggle-btn:focus-visible,
+.settings-item-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
