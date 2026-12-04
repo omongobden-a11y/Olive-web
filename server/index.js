@@ -54,12 +54,19 @@ app.use(generalRateLimiter);
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
-// Static Assets with Cache-Control headers
+// Static Assets with Cache-Control headers (never cache HTML/SW/CSS/JS for 7d so updates land immediately)
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 app.use(express.static(PUBLIC_DIR, {
   maxAge: process.env.NODE_ENV === 'production' ? '7d' : '0',
   etag: true,
-  lastModified: true
+  lastModified: true,
+  setHeaders: (res, filePath) => {
+    const ext = path.extname(filePath).toLowerCase();
+    const base = path.basename(filePath).toLowerCase();
+    if (ext === '.html' || ext === '.css' || ext === '.js' || ext === '.json' || base === 'sw.js') {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+  }
 }));
 
 // Mount API Routes

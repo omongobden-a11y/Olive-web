@@ -3,7 +3,7 @@
 // Enables offline reading and lightning-fast low-bandwidth caching
 // ==========================================================================
 
-const CACHE_NAME = 'olive-atapara-v17';
+const CACHE_NAME = 'olive-atapara-v18';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -49,10 +49,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // For HTML pages - always network first (never serve stale HTML)
+  // For HTML pages - always network first with no-store (never serve stale HTML)
   if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(event.request).then(response => {
+      fetch(event.request, { cache: 'no-store' }).then(response => {
         if (!response || response.status !== 200) return response;
         const toCache = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, toCache));
@@ -62,10 +62,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // For CSS/JS - network first with cache fallback (always get latest code)
+  // For CSS/JS - network first with no-store & cache fallback (always get latest code)
   if (url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) {
     event.respondWith(
-      fetch(event.request).then(response => {
+      fetch(event.request, { cache: 'no-store' }).then(response => {
         if (!response || response.status !== 200 || response.type !== 'basic') return response;
         const toCache = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, toCache));
