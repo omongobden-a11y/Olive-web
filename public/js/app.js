@@ -134,13 +134,23 @@ function initMobileMenu() {
       const group = btn.closest('.nav-group');
       if (!group) return;
       const isOpen = group.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
     });
   });
 
-  // Handle mobile drawer links
+  // Handle mobile drawer links (parent links toggle accordion on mobile; sublinks/leaf links navigate & close)
   nav.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (e) => {
+      if (link.classList.contains('nav-link-parent') && window.innerWidth <= 1180) {
+        e.preventDefault();
+        const group = link.closest('.nav-group');
+        if (group) {
+          const isOpen = group.classList.toggle('open');
+          const toggleBtn = group.querySelector('.nav-submenu-toggle');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+        return;
+      }
       closeMenu();
     });
   });
@@ -1278,6 +1288,7 @@ function initVisualSettings() {
   function setSettingsOpen(open) {
     if (!dropdown) return;
     dropdown.hidden = !open;
+    dropdown.style.display = open ? 'block' : 'none';
     dropdown.classList.toggle('open', open);
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
     if (drawerToggleBtn) drawerToggleBtn.setAttribute('aria-expanded', String(open));
@@ -1285,13 +1296,16 @@ function initVisualSettings() {
 
   if (toggleBtn && dropdown) {
     toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
-      setSettingsOpen(dropdown.hidden);
+      const isOpen = !dropdown.hidden && dropdown.style.display !== 'none';
+      setSettingsOpen(!isOpen);
     });
   }
 
   if (drawerToggleBtn && dropdown) {
     drawerToggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       // Close mobile drawer so settings panel is cleanly visible
       const nav = document.getElementById('main-nav');
