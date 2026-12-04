@@ -340,12 +340,10 @@ h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; }
 header.site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .header-bar {
@@ -553,13 +551,70 @@ nav.main-nav {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .slide.active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   z-index: 1;
+}
+
+/* 6 Distinct Hero Slide Transitions & Animations */
+.slide[data-transition="fade"] {
+  transform: scale(1.02);
+}
+.slide[data-transition="fade"].active {
+  transform: scale(1);
+}
+
+.slide[data-transition="slide-left"] {
+  transform: translateX(44px);
+}
+.slide[data-transition="slide-left"].active {
+  transform: translateX(0);
+}
+
+.slide[data-transition="zoom-in"] .slide-media img {
+  transform: scale(0.92);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide[data-transition="zoom-in"].active .slide-media img {
+  transform: scale(1);
+}
+
+.slide[data-transition="ken-burns"].active .slide-media img {
+  animation: heroKenBurns 8s ease-out forwards;
+}
+@keyframes heroKenBurns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+}
+
+.slide[data-transition="slide-up"] {
+  transform: translateY(30px);
+}
+.slide[data-transition="slide-up"].active {
+  transform: translateY(0);
+}
+
+.slide[data-transition="clip-reveal"] .slide-media {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide[data-transition="clip-reveal"].active .slide-media {
+  clip-path: inset(0 0 0 0);
+}
+
+.slide.active .slide-caption-bar h1,
+.slide.active .slide-caption-bar h2,
+.slide.active .slide-caption-bar p,
+.slide.active .slide-actions {
+  animation: slideCaptionRise 0.55s ease-out both;
+}
+@keyframes slideCaptionRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .slide-media {
   width: 100%;
@@ -1407,14 +1462,16 @@ footer.site-footer {
     background: rgba(10, 4, 6, 0.68);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    z-index: 998;
+    z-index: 990;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transition: opacity 0.3s ease, visibility 0.3s ease;
   }
   .mobile-nav-backdrop.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 
   /* Jeroma-Style Full-Screen Mobile Navigation Menu */
@@ -1432,7 +1489,7 @@ footer.site-footer {
     gap: 0;
     transform: translateX(100%);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 999;
+    z-index: 1001;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -2916,8 +2973,18 @@ footer.site-footer {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   padding: 14px;
-  z-index: 1050;
+  z-index: 1100;
   animation: fadeIn 0.2s ease;
+}
+@media (max-width: 960px) {
+  .settings-dropdown {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+    left: auto;
+    width: min(92vw, 320px);
+    z-index: 1100;
+  }
 }
 .settings-dropdown-header {
   display: flex;

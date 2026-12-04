@@ -1313,7 +1313,13 @@ function initVisualSettings() {
   }
 
   document.addEventListener('click', (e) => {
-    if (dropdown && !dropdown.hidden && !dropdown.contains(e.target) && e.target !== toggleBtn && e.target !== drawerToggleBtn) {
+    if (
+      dropdown &&
+      !dropdown.hidden &&
+      !dropdown.contains(e.target) &&
+      !(toggleBtn && toggleBtn.contains(e.target)) &&
+      !(drawerToggleBtn && drawerToggleBtn.contains(e.target))
+    ) {
       setSettingsOpen(false);
     }
   });
