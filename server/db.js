@@ -204,6 +204,14 @@ function initDatabase() {
   try {
     db.exec("UPDATE staff_members SET name = REPLACE(name, 'Raimond Onanga', 'Onyanga Raymon') WHERE name LIKE '%Onanga%';");
     db.exec("UPDATE users SET full_name = REPLACE(full_name, 'Raimond Onanga', 'Onyanga Raymon') WHERE full_name LIKE '%Onanga%';");
+    db.exec("UPDATE staff_members SET image_slug = 'madam-gloria', role = 'Deputy Headteacher' WHERE name LIKE '%Madam Gloria%';");
+    db.exec("UPDATE staff_members SET name = 'Madam Monica', role = 'Music, Dance and Drama', initials = 'MM', image_slug = 'madam-monica' WHERE name LIKE '%Monica%';");
+    db.exec("UPDATE staff_members SET image_slug = 'mr-denis-omongo', role = 'IT Personnel & System Admin' WHERE name LIKE '%Denis Omongo%';");
+    db.exec("UPDATE staff_members SET image_slug = 'mr-odongo-maurice', name = 'Mr. Odongo Maurice', role = 'Watchman', initials = 'OM' WHERE name LIKE '%Odongo Morish%' OR name LIKE '%Odongo Maurice%';");
+    db.exec("UPDATE staff_members SET name = 'Mr. Raymon Onyanga', role = 'Director of Studies (DOS)', image_slug = 'mr-raymon-onyanga' WHERE role LIKE '%Directors of Studies%' OR name LIKE '%Onyanga Raymon%' OR name LIKE '%Raymon Onyanga%';");
+    db.exec("UPDATE staff_members SET role = 'Headteacher, Nursery Section & Senior Woman Teacher', image_slug = 'madam-sarah' WHERE name LIKE '%Madam Sarah%';");
+    db.exec("UPDATE staff_members SET image_slug = 'mr-daniel-okullu', role = 'Senior Man Teacher' WHERE name LIKE '%Daniel Okullu%';");
+    db.exec("UPDATE staff_members SET name = 'Madam Catherine', role = 'Matron (Boys Wing)', image_slug = 'madam-awor-catherine' WHERE name LIKE '%Awor Catherine%' OR name LIKE '%Madam Catherine%';");
     db.exec("UPDATE news SET date_str = 'November 2026', title = 'Top Class Graduation Ceremony', excerpt = 'Joyful Top Class graduation celebration held on 27th November 2026 with parents, graduates, and staff.' WHERE title = 'P.7 Candidates Dedication Prayer Service';");
     db.exec("UPDATE news SET date_str = 'November 2026', title = 'Pupils Parade & Academic Excellence', excerpt = 'Our pupils and dedicated teachers celebrating discipline, faith, and academic achievement.' WHERE title = 'Annual Parents Consultative General Meeting';");
   } catch (e) {
@@ -568,19 +576,19 @@ function initDatabase() {
       { name: 'Mr. Bennard Atoo', role: 'Principal Director', initials: 'PA', cat: 'leadership', img: 'mr-bennard-atoo', ord: 1, contact: '0782053937' },
       { name: 'Madam Eveline', role: 'Managing Director & Bursar', initials: 'MD', cat: 'leadership', img: 'madam-eveline', ord: 2, contact: '0773782383' },
       { name: 'Mr. Denish Odyek', role: 'Head Teacher', initials: 'HT', cat: 'leadership', img: 'mr-denish-odyek', ord: 3, contact: '0774496507' },
-      { name: 'Madam Gloria', role: 'Deputy Head Teacher', initials: 'DH', cat: 'leadership', img: '', ord: 4, contact: '' },
-      { name: 'Mr. Daniel Okullu & Mr. Onyanga Raymon', role: 'Directors of Studies (DOS)', initials: 'DOS', cat: 'administration', img: '', ord: 5, contact: '' },
-      { name: 'Madam Sarah', role: 'Headmistress, Nursery Section & Senior Woman Teacher', initials: 'NT', cat: 'leadership', img: 'madam-sarah', ord: 6, contact: '' },
-      { name: 'Mr. Daniel Okullu', role: 'Senior Man Teacher', initials: 'SMT', cat: 'teaching', img: '', ord: 7, contact: '' },
-      { name: 'Madam Awor Catherine', role: 'Matron (Boys Wing)', initials: 'MB', cat: 'welfare', img: '', ord: 8, contact: '' },
+      { name: 'Madam Gloria', role: 'Deputy Headteacher', initials: 'DH', cat: 'leadership', img: 'madam-gloria', ord: 4, contact: '' },
+      { name: 'Mr. Raymon Onyanga', role: 'Director of Studies (DOS)', initials: 'DOS', cat: 'administration', img: 'mr-raymon-onyanga', ord: 5, contact: '' },
+      { name: 'Madam Sarah', role: 'Headteacher, Nursery Section & Senior Woman Teacher', initials: 'NT', cat: 'leadership', img: 'madam-sarah', ord: 6, contact: '' },
+      { name: 'Mr. Daniel Okullu', role: 'Senior Man Teacher', initials: 'SMT', cat: 'teaching', img: 'mr-daniel-okullu', ord: 7, contact: '' },
+      { name: 'Madam Catherine', role: 'Matron (Boys Wing)', initials: 'MB', cat: 'welfare', img: 'madam-awor-catherine', ord: 8, contact: '' },
       { name: 'Madam Adong Stella', role: 'Matron (Girls Wing)', initials: 'MG', cat: 'welfare', img: '', ord: 9, contact: '' },
-      { name: 'Mr. Denis Omongo', role: 'IT Personnel & Systems Administrator', initials: 'IT', cat: 'administration', img: '', ord: 10, contact: '' },
-      { name: 'Tr. Raymond & Tr. Monica', role: 'Debate & Literary Patrons', initials: 'DL', cat: 'teaching', img: '', ord: 11, contact: '' },
+      { name: 'Mr. Denis Omongo', role: 'IT Personnel & System Admin', initials: 'IT', cat: 'administration', img: 'mr-denis-omongo', ord: 10, contact: '' },
+      { name: 'Madam Monica', role: 'Music, Dance and Drama', initials: 'MM', cat: 'teaching', img: 'madam-monica', ord: 11, contact: '' },
       { name: 'Okello Moses', role: 'Head Cook', initials: 'OM', cat: 'support', img: '', ord: 12, contact: '' },
       { name: 'Okii Ivan', role: 'Kitchen & Catering Staff', initials: 'OI', cat: 'support', img: '', ord: 13, contact: '' },
       { name: 'Amongi Susan', role: 'Kitchen & Catering Staff', initials: 'AS', cat: 'support', img: '', ord: 14, contact: '' },
       { name: 'Auma Eunice', role: 'Kitchen & Catering Staff', initials: 'AE', cat: 'support', img: '', ord: 15, contact: '' },
-      { name: 'Odongo Morish', role: 'School Security & Safety Officer', initials: 'OM', cat: 'support', img: '', ord: 16, contact: '' }
+      { name: 'Mr. Odongo Maurice', role: 'Watchman', initials: 'OM', cat: 'support', img: 'mr-odongo-maurice', ord: 16, contact: '' }
     ];
 
     for (const s of staffList) {

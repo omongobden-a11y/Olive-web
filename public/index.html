@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/main.css?v=18">
+  <link rel="stylesheet" href="css/main.css?v=20">
 
   <!-- Schema.org JSON-LD Structured Data for Schools -->
   <script type="application/ld+json">
@@ -60,21 +60,6 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- News Marquee Ticker -->
-  <div class="marquee-ticker" role="region" aria-label="School Announcements">
-    <div class="ticker-label">📢 Latest Notices</div>
-    <div class="ticker-track-wrap">
-      <div class="ticker-track" id="ticker-track">
-        <span class="ticker-item">Online applications NOW OPEN · Physical admission of students starts on 11th January 2027</span>
-        <span class="ticker-item">Motto: Toil to Gain</span>
-        <span class="ticker-item">Licence: ME/P/10412 · EMIS: 800048</span>
-        <span class="ticker-item">Call Admissions Hotline: 0774496507 / 0773782383 / 0782053937</span>
-        <span class="ticker-item">P.7 Dedication Prayer completed with parent &amp; clergy blessings</span>
-        <span class="ticker-item">Boarding &amp; Day scholar facilities in Kamdini, Oyam District</span>
-      </div>
-    </div>
-  </div>
-
   <!-- Mobile Navigation Backdrop Scrim -->
   <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
 
@@ -103,7 +88,6 @@
             </div>
             <div class="drawer-header-actions">
               <button type="button" class="drawer-pill-btn" id="btn-drawer-settings-toggle" aria-expanded="false">⚙️ Settings</button>
-              <button type="button" class="drawer-pill-btn" id="btn-login-drawer-top">🔐 Login</button>
               <button id="mobile-menu-close" class="mobile-drawer-close" aria-label="Close navigation menu" title="Close Menu">✕</button>
             </div>
           </div>
@@ -171,9 +155,6 @@
             <button class="btn btn-primary" data-open-admission style="width:100%; justify-content:center;">
               🌟 Apply for Admission 2027
             </button>
-            <button class="btn btn-outline" id="btn-login-mobile" style="width:100%; justify-content:center;">
-              🔐 Parent &amp; Student Portal Login
-            </button>
             <div class="mobile-drawer-footer">
               <div style="font-weight:600;">📞 0774496507 · 0773782383</div>
               <small style="opacity:0.8;">Uganda MoES Licenced: ME/P/10412 · EMIS: 800048</small>
@@ -182,6 +163,7 @@
         </nav>
 
         <div class="nav-actions">
+          <span class="desktop-status-pill" aria-label="Admissions Online">● Online</span>
           <div class="settings-menu-wrap">
             <button id="btn-settings-toggle" class="theme-toggle-btn" aria-label="Open Settings" aria-expanded="false" aria-controls="settings-dropdown" title="Visual Settings &amp; Install App">⚙️</button>
             <div id="settings-dropdown" class="settings-dropdown" hidden>
@@ -204,7 +186,7 @@
             <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
           <button id="btn-refresh" class="theme-toggle-btn" aria-label="Refresh page" title="Reload page">🔄</button>
-          <button class="btn btn-outline btn-sm desktop-only-btn" id="btn-login" style="font-size:0.84rem; padding:7px 12px;">🔐 Login</button>
+          <button type="button" class="desktop-cta-pill" data-open-admission>🎓 Apply Now</button>
           <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" title="Menu">
             <span></span>
             <span></span>
@@ -214,6 +196,20 @@
       </div>
     </div>
   </header>
+
+  <!-- News Marquee Ticker (Jeroma-Style Below Header) -->
+  <div class="marquee-ticker" role="region" aria-label="School Announcements">
+    <div class="ticker-label">📢 Latest Notices</div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track" id="ticker-track">
+        <span class="ticker-item">Admissions NOW FULLY OPEN from Baby Class (K-1) to Primary Seven (P.7)</span>
+        <span class="ticker-item">Motto: Toil to Gain</span>
+        <span class="ticker-item">Licence: ME/P/10412 · EMIS: 800048</span>
+        <span class="ticker-item">WhatsApp Admissions: 0770747269 · Calls: 0774496507 / 0773782383 / 0782053937</span>
+        <span class="ticker-item">Boarding &amp; Day scholar facilities in Kamdini, Oyam District</span>
+      </div>
+    </div>
+  </div>
 
   <main id="main-content">
     <!-- Jeroma-Style Hero Slider Section (Photo on Top, Caption Below) -->
@@ -381,10 +377,6 @@
       <div class="container">
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-number">367</div>
-            <div class="stat-label">Children in School (179 Boys · 188 Girls)</div>
-          </div>
-          <div class="stat-item">
             <div class="stat-number">ME/P/10412</div>
             <div class="stat-label">Ministry of Education Licensed</div>
           </div>
@@ -406,7 +398,7 @@
         <div class="welcome-remarks-card">
           <div class="welcome-portrait-col">
             <div class="welcome-portrait-frame">
-              <img src="images/staff/mr-bennard-atoo.webp" onerror="this.src='/images/staff/mr-bennard-atoo.jpg'" alt="Mr. Bennard Atoo - Principal Director" loading="lazy">
+              <img src="images/staff/mr-bennard-atoo.webp?v=20" onerror="this.src='/images/staff/mr-bennard-atoo.jpg?v=20'" alt="Mr. Bennard Atoo - Principal Director" loading="lazy">
               <div class="welcome-portrait-badge">Principal Director</div>
             </div>
             <div class="welcome-director-meta">
@@ -428,7 +420,7 @@
               Working closely with Managing Director <b>Madam Eveline</b>, Head Teacher <b>Mr. Denish Odyek</b>, and our dedicated teachers and matrons, we keep focused class sizes so every child—from Baby Class (K-1) through Primary Seven (P.7)—receives personal attention, nutritious warm meals, safe boarding and day facilities, and strong spiritual and co-curricular mentorship.
             </p>
             <div class="welcome-admission-callout">
-              <strong>📢 2027 Admissions Announcement:</strong> Online applications are <b>NOW OPEN</b>! Parents and guardians may submit their child's online application today. Physical admission of students for First Term 2027 starts on <b>11th January 2027</b>.
+              <strong>📢 Admissions Announcement:</strong> Admission is <b>NOW FULLY OPEN</b> from <b>Baby Class (K-1) to Primary Seven (P.7)</b>! Parents and guardians may submit an online application today or visit the school office directly.
             </div>
             <div class="welcome-signature-row">
               <div class="welcome-signature">
@@ -699,7 +691,7 @@
             <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border-color);">
               <h4 style="margin-bottom:10px;">💬 Quick WhatsApp Chat</h4>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="https://wa.me/256774496507?text=Hello%20Olive%20School,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" class="btn btn-outline btn-sm">Chat with Head Teacher</a>
+                <a href="https://wa.me/256770747269?text=Hello%20Olive%20School,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" class="btn btn-outline btn-sm">Chat with Olive School (0770747269)</a>
                 <a href="https://wa.me/256773782383?text=Hello%20Madam%20Eveline,%20I%20have%20an%20inquiry%20regarding%20Olive%20School" target="_blank" class="btn btn-outline btn-sm">Chat with Director</a>
               </div>
             </div>
@@ -843,43 +835,6 @@
           </div>
         </div>
 
-        <!-- 2026 Enrolment Table -->
-        <h3 style="margin-bottom:16px;">Pupils in Each Class (2026 Academic Year)</h3>
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Class Level</th>
-                <th>Boys</th>
-                <th>Girls</th>
-                <th>Total Pupils</th>
-                <th>Class Teacher / In-Charge</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Nursery K-1 (Baby)</td><td>16</td><td>18</td><td>34</td><td>Madam Sarah &amp; Assistant</td></tr>
-              <tr><td>Nursery K-2 (Middle)</td><td>18</td><td>19</td><td>37</td><td>Nursery Section Teachers</td></tr>
-              <tr><td>Nursery K-3 (Top)</td><td>20</td><td>21</td><td>41</td><td>Nursery Graduate Stream</td></tr>
-              <tr><td>Primary P.1</td><td>22</td><td>24</td><td>46</td><td>Lower Primary Staff</td></tr>
-              <tr><td>Primary P.2</td><td>21</td><td>22</td><td>43</td><td>Lower Primary Staff</td></tr>
-              <tr><td>Primary P.3</td><td>20</td><td>20</td><td>40</td><td>Lower Primary Staff</td></tr>
-              <tr><td>Primary P.4</td><td>18</td><td>19</td><td>37</td><td>Upper Primary Staff</td></tr>
-              <tr><td>Primary P.5</td><td>16</td><td>17</td><td>33</td><td>Upper Primary Staff</td></tr>
-              <tr><td>Primary P.6</td><td>15</td><td>15</td><td>30</td><td>Candidate Prep Staff</td></tr>
-              <tr><td>Primary P.7 (PLE Class)</td><td>13</td><td>13</td><td>26</td><td>Director of Studies &amp; Senior Teachers</td></tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th>Total Children in School</th>
-                <th>179</th>
-                <th>188</th>
-                <th>367 Pupils</th>
-                <th>Fully Licensed Institution</th>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
           <!-- Body Certificate Photo #2 (No Caption) -->
           <div class="body-spotlight-photo-wrap">
             <picture>
@@ -905,7 +860,7 @@
           <div style="background:#fff3cd; border:1px solid #ffeeba; color:#856404; padding:16px 20px; border-radius:8px; margin:16px 0 28px; font-size:1.02rem; display:flex; align-items:center; gap:12px;">
             <span style="font-size:1.8rem;">📅</span>
             <div>
-              <b>Online Applications Now Open:</b> You can apply online right now! Physical admission of students starts on <b>11th January 2027</b> and ends on <b>14th February 2027</b>.
+              <b>Admissions Now Fully Open (Baby Class to P.7):</b> Admission is now fully open from Baby Class (K-1) through Primary Seven (P.7). You can apply online right now or visit the school office directly.
             </div>
           </div>
 
@@ -914,7 +869,7 @@
             <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:24px;">
               <h3 style="color:var(--crimson); margin-bottom:12px;">Simple 4 Steps to Join</h3>
               <ol style="margin: 0 0 0 20px; color: var(--text-muted); line-height: 1.8; font-size:0.95rem;">
-                <li><b>Get Admission Form:</b> Apply online right now using the button below or download the printable form (PDF). Physical admission of students starts on <b>11th January 2027</b>.</li>
+                <li><b>Get Admission Form:</b> Apply online right now using the button below or download the printable form (PDF). Admissions are fully open from Baby Class to P.7.</li>
                 <li><b>Bring Simple Documents:</b> Child’s birth certificate or baptism card, previous report card (P.1-P.7), and 2 passport photos.</li>
                 <li><b>Friendly Meeting:</b> A warm discussion with the Head Teacher to understand your child and recommend the best class.</li>
                 <li><b>Report to School:</b> Pay school fees in installments or full, collect uniforms and books, and start learning!</li>
@@ -1256,7 +1211,7 @@
         <div class="staff-grid" id="staff-container">
           <!-- Fallback initial rendered cards before dynamic fetch -->
           <div class="staff-card">
-            <img src="images/staff/mr-bennard-atoo.webp" alt="Mr. Bennard Atoo" class="staff-avatar" loading="lazy">
+            <img src="images/staff/mr-bennard-atoo.webp?v=20" alt="Mr. Bennard Atoo" class="staff-avatar" loading="lazy">
             <h3>Mr. Bennard Atoo</h3>
             <div class="staff-role">Principal Director</div>
           </div>
@@ -1273,7 +1228,7 @@
           <div class="staff-card">
             <img src="images/staff/madam-sarah.webp" alt="Madam Sarah" class="staff-avatar" loading="lazy">
             <h3>Madam Sarah</h3>
-            <div class="staff-role">Headmistress, Nursery &amp; SWT</div>
+            <div class="staff-role">Headteacher, Nursery Section &amp; Senior Woman Teacher</div>
           </div>
         </div>
 
@@ -1401,8 +1356,9 @@
   </main>
 
   <!-- Floating WhatsApp Quick Chat Button -->
-  <a href="https://wa.me/256774496507?text=Hello%20Olive%20School%20Atapara,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Chat on WhatsApp" title="Chat with Olive School on WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+  <a href="https://wa.me/256770747269?text=Hello%20Olive%20School%20Atapara,%20I%20would%20like%20to%20inquire%20about%20admissions" target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Chat on WhatsApp" title="Chat with Olive School on WhatsApp (0770747269)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+    <span class="wa-btn-label">Chat with Us</span>
   </a>
 
   <!-- Site Footer -->
@@ -1468,9 +1424,6 @@
       <div class="footer-bottom">
         <div>
           © 2026 Olive Nursery and Primary School - Atapara. All rights reserved. Motto: "Toil to Gain".
-        </div>
-        <div>
-          <a href="javascript:void(0)" id="btn-login-footer" style="color:var(--gold); font-weight:700; margin-left:16px;">🔐 Login</a>
         </div>
       </div>
     </div>
@@ -1684,10 +1637,10 @@
       </div>
       <div style="padding:20px 24px 28px;">
         <div style="background:#fff3cd; border:1px solid #ffeeba; color:#856404; padding:16px; border-radius:8px; margin-bottom:20px; font-size:1.02rem; line-height:1.6;">
-          <b>Online Applications are NOW OPEN! Physical admission of students for First Term 2027 starts on 11th January 2027 and ends on 14th February 2027.</b>
+          <b>Admissions are NOW FULLY OPEN from Baby Class (K-1) to Primary Seven (P.7)!</b>
         </div>
         <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6; margin-bottom:22px;">
-          Physical admission of students and reporting begins on <b>11th January 2027</b>. If you wish to make early inquiries, register your interest, or visit the school compound, please contact our school leadership:
+          You can apply online right now or visit the school compound directly. For inquiries or to arrange a school visit, please contact our school leadership:
         </p>
         <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; padding:16px; text-align:left; margin-bottom:24px; font-size:0.92rem; line-height:1.8;">
           <div>📞 <b>Principal Director (Mr. Bennard Atoo):</b> <a href="tel:0782053937" style="color:var(--crimson); font-weight:700;">0782053937</a></div>
@@ -1700,103 +1653,8 @@
     </div>
   </div>
 
-  <!-- Parent / Normal User Account Authentication Modal -->
-  <div id="user-auth-modal" class="app-modal" role="dialog" aria-modal="true" aria-label="School Login">
-    <div class="modal-dialog" style="max-width: 480px;">
-      <div class="modal-header">
-        <div>
-          <h3 style="color:var(--crimson); margin:0;" id="user-modal-title">🔐 School Login</h3>
-          <small style="color:var(--text-muted);">Olive Nursery &amp; Primary School - Atapara</small>
-        </div>
-        <button class="modal-close" id="user-auth-close" aria-label="Close dialog">✕</button>
-      </div>
-
-      <!-- Tabs: Login, Register, Forgot Password -->
-      <div style="display:flex; border-bottom:2px solid var(--border-color); margin-bottom:20px;">
-        <button id="auth-tab-login" class="modal-tab active">Log In</button>
-        <button id="auth-tab-register" class="modal-tab">Register</button>
-        <button id="auth-tab-forgot" class="modal-tab">Forgot Password</button>
-      </div>
-
-      <div id="user-auth-alert"></div>
-
-      <!-- 1. LOGIN FORM -->
-      <form id="parent-login-form">
-        <div class="form-group">
-          <label for="plogin-id">Phone Number or Email Address *</label>
-          <input type="text" id="plogin-id" class="form-control" required placeholder="0774496507 or parent@gmail.com">
-        </div>
-        <div class="form-group">
-          <label for="plogin-password">Password *</label>
-          <input type="password" id="plogin-password" class="form-control" required placeholder="••••••••">
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-          <label style="font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
-            <input type="checkbox" id="plogin-remember" checked> Remember me
-          </label>
-          <a href="javascript:void(0)" id="link-goto-forgot" style="font-size:0.84rem; color:var(--crimson); font-weight:600; text-decoration:none;">Forgot password?</a>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Log In ➔</button>
-      </form>
-
-      <!-- 2. REGISTER FORM -->
-      <form id="parent-register-form" style="display:none;">
-        <div class="form-group">
-          <label for="preg-name">Full Name *</label>
-          <input type="text" id="preg-name" class="form-control" required placeholder="e.g. Patrick Ogwal">
-        </div>
-        <div class="form-group">
-          <label for="preg-phone">Phone Number (Active Mobile) *</label>
-          <input type="tel" id="preg-phone" class="form-control" required placeholder="e.g. 0774496507">
-        </div>
-        <div class="form-group">
-          <label for="preg-email">Email Address (Optional)</label>
-          <input type="email" id="preg-email" class="form-control" placeholder="parent@gmail.com">
-        </div>
-        <div class="form-group">
-          <label for="preg-pass">Choose Password (At least 6 characters) *</label>
-          <input type="password" id="preg-pass" class="form-control" required minlength="6" placeholder="••••••••">
-        </div>
-        <button type="submit" class="btn btn-gold" style="width:100%; margin-top:8px;">Create Parent Account ➔</button>
-      </form>
-
-      <!-- 3. FORGOT PASSWORD FLOW -->
-      <div id="parent-forgot-flow" style="display:none;">
-        <!-- Step A: Request Code -->
-        <div id="forgot-step-1">
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
-            Enter your registered Phone Number or Email Address to generate a 6-digit recovery code.
-          </p>
-          <div class="form-group">
-            <label for="pforgot-id">Registered Phone Number or Email *</label>
-            <input type="text" id="pforgot-id" class="form-control" required placeholder="e.g. 0774496507 or parent@gmail.com">
-          </div>
-          <button type="button" id="btn-request-code" class="btn btn-primary" style="width:100%;">
-            Generate Recovery Code ➔
-          </button>
-        </div>
-
-        <!-- Step B: Enter Code & Reset Password -->
-        <div id="forgot-step-2" style="display:none;">
-          <div id="forgot-code-banner" style="background:#e0f2fe; border:1px solid #7dd3fc; color:#0369a1; padding:12px; border-radius:6px; margin-bottom:16px; font-size:0.88rem;"></div>
-          <div class="form-group">
-            <label for="preset-code">6-Digit Recovery Code *</label>
-            <input type="text" id="preset-code" class="form-control" required maxlength="6" placeholder="123456" style="font-size:1.3rem; letter-spacing:4px; text-align:center;">
-          </div>
-          <div class="form-group">
-            <label for="preset-newpass">New Password (At least 6 characters) *</label>
-            <input type="password" id="preset-newpass" class="form-control" required minlength="6" placeholder="••••••••">
-          </div>
-          <button type="button" id="btn-submit-reset" class="btn btn-gold" style="width:100%;">
-            Reset Password &amp; Recover Account ➔
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Scripts -->
   <script src="js/fee-calculator.js"></script>
-  <script src="js/app.js?v=18"></script>
+  <script src="js/app.js?v=20"></script>
 </body>
 </html>

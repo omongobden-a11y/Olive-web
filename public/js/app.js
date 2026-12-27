@@ -544,10 +544,10 @@ function renderNews(newsItems) {
 function renderStaff(staffList) {
   const container = document.getElementById('staff-container');
   if (!container) return;
-  // Filter for leadership & teaching staff
-  const displayStaff = staffList.filter(s => s.cat !== 'support');
+  // Filter for leadership & teaching staff (plus any staff member with a portrait photo)
+  const displayStaff = staffList.filter(s => s.cat !== 'support' || s.img);
   container.innerHTML = displayStaff.map(s => {
-    const imgSrc = s.img ? `/images/staff/${s.img}.webp` : `/images/logo/crest.webp`;
+    const imgSrc = s.img ? `/images/staff/${s.img}.webp?v=20` : `/images/logo/crest.webp`;
     return `
       <div class="staff-card">
         <img src="${imgSrc}" alt="${escapeHtml(s.n)}" class="staff-avatar" loading="lazy">
